@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/pqc">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -141,7 +141,7 @@ console.log("verify:", ml_dsa65.verify(hex(a.publicKey), msg, hex(a.signature)))
 
 <script type="module">
 import { ml_dsa65 } from "/assets/mldsa.js?v=1";
-import { EXPLORER } from "/assets/app.js?v=7";
+import { EXPLORER } from "/assets/app.js?v=8";
 
 const $ = id => document.getElementById(id);
 const hex = h => Uint8Array.from(h.match(/../g).map(b => parseInt(b, 16)));
