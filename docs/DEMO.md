@@ -6,9 +6,16 @@
 ## Pre-demo checklist
 
 - UI opens and the top-right badge says `Monad Testnet`.
-- Default policy cap is `10 MON`.
-- Default attempted transfer is `100 MON`.
+- Default policy cap is `10` policy units.
+- Default attempted action size is `100` policy units.
 - If using live mode, wallet is a funded burner and `VITE_GATE_ADDRESS` is set.
+- The connected wallet must be the **agent**, not the principal — the contract rejects
+  `agent == principal` with `PrincipalIsAgent()`.
+
+> **Units, not MON.** `maxSpend` and `amount` are abstract policy units — no decimals, no
+> MON conversion, and the contract transfers no value. Say "size 100 against a cap of 10",
+> never "100 MON". If a judge asks why: *"The gate authorizes; it deliberately doesn't
+> custody. Composing it with a treasury executor is the next step."*
 - Keep one successful MonadVision transaction open in a backup browser tab.
 - Record the fail-to-pass flow once and keep the video locally.
 
@@ -24,13 +31,19 @@
 
 **0:30–0:50 — Deny**
 
-Run the default `100 MON` action.
+Run the default size `100` action.
 
-“Atlas asks to transfer 100. Its policy caps this action at 10. MONAD Gate stops it before execution and returns an explicit policy failure.”
+“Atlas asks for size 100. Its policy caps this action at 10. The gate contract itself
+reverts — the refusal happens on Monad, not in our front-end.”
+
+> In live mode the UI sends the transaction and renders the caught on-chain revert; the
+> decision card shows `ON-CHAIN REVERT`. In demo mode (no wallet / no `VITE_GATE_ADDRESS`)
+> the same card shows `LOCAL PREVIEW` — that is the offline fallback, and you should not
+> describe it as an on-chain denial.
 
 **0:50–1:10 — Allow**
 
-Click **Set amount to 5 MON** and run the gate again.
+Click **Set size to 5** and run the gate again.
 
 “Now the same action is inside policy. It passes, and Gate creates an attestation binding the agent, principal, action, amount, and result.”
 
