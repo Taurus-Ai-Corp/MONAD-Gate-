@@ -61,6 +61,7 @@ section{padding:3rem 0}
 .line.denied .tag{color:var(--deny)} .line.allowed .tag{color:var(--allow)}
 .line.info .tag{color:var(--ink-faint)} .line.run .tag{color:var(--accent)}
 .line .txt{color:var(--ink-soft);word-break:break-word}
+.line .txt a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .line.denied .txt,.line.allowed .txt{color:var(--ink)}
 
 /* scenario buttons */

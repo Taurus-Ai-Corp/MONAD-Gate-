@@ -14,6 +14,12 @@ export const ACTION_DRAIN_TREASURY = "a38713831a0865628331f88fa7be780ac367bb9945
 // behind a Cloudflare challenge and 403s non-browser clients.
 export const EXPLORER = "https://testnet.monadscan.com";
 export const RPC_FALLBACK = "https://rpc.ankr.com/monad_testnet";
+// Independent source-verification registry. A third party we do not control,
+// answering "is the deployed bytecode really this source?".
+export const SOURCIFY = "https://sourcify-api-monad.blockvision.org";
+// A real, mined ActionAttested — block 48038351, amount 5 against a cap of 10.
+// eth_call evaluates but never settles, so this is what a settled one looks like.
+export const SETTLED_TX = "0x06366487826e9707a0b91d638c87733c0f68aad159d253484f8830fdf25df982";
 export const CHAIN_ID = 10143;
 
 const SEL = {

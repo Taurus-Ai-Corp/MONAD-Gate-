@@ -6,7 +6,7 @@
 <title>MONAD | Gate — a permission layer for AI agents</title>
 <meta name="description" content="Register an agent and the human who's liable, set what it may do, and let the chain refuse the rest. Live on Monad testnet.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
 
@@ -15,6 +15,7 @@
   <a class="link" href="/demo.html">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
 <div class="wrap">
@@ -101,7 +102,7 @@
 </div>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, short } from "/assets/app.js";
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=2";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 $("s-meta").textContent = "contract " + GATE;
