@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck — MONAD | Gate</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="deck">
+
+<div class="slides" id="slides">
+
+  <section class="slide">
+    <div class="num">MONAD | GATE · 01 / 06</div>
+    <h2>Your agent's mistakes are already&nbsp;your&nbsp;problem.<br>This puts a ceiling on&nbsp;them.</h2>
+    <p>A permission layer for AI agents, live on Monad testnet.<br>No owner. No admin key. Not even for us.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">02 / 06 · THE GAP</div>
+    <h2>Agents can plan. They can't be&nbsp;trusted&nbsp;with&nbsp;a&nbsp;wallet.</h2>
+    <p>
+      An agent that needs to act as an economic actor either freezes and waits for a human,
+      or runs with a human's hot wallet. Neither is acceptable.
+    </p>
+    <p style="color:var(--ink-faint)">Monad's own Agent Economy framing: execution is autonomous — identity, ownership and trust still aren't.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">03 / 06 · THE FAILURE</div>
+    <h2>Today, "autonomous" means an unattended key.</h2>
+    <p>The overnight rebalance bot glitches and tries 10× size. The compromised agent raises its own limit.
+       A stranger points liability at someone who never agreed.</p>
+    <p style="color:var(--ink-faint)">All three are one prompt injection away, and none of them are hypothetical.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">04 / 06 · THE MECHANISM</div>
+    <h2>It's agency law, written as a contract.</h2>
+    <p>A <b>principal</b> grants authority. They're bound by acts inside it, and <b>not bound</b> by acts outside it.</p>
+    <p class="mono" style="font-size:clamp(.85rem,1.7vw,1.05rem);color:var(--ink)">
+      registerAgent → consent, signed by the principal<br>
+      setPolicy&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ cap · allowed action · active<br>
+      executeGated → attest, or revert
+    </p>
+    <p style="color:var(--ink-faint)">Registration reverts unless the principal signs it. Liability is accepted, never assigned.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">05 / 06 · THE PROOF</div>
+    <h2>Four ways to be refused.</h2>
+    <p class="mono" style="font-size:clamp(.85rem,1.8vw,1.15rem);color:var(--ink);line-height:2">
+      over the cap&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ SpendCapExceeded(100, 10)<br>
+      agent self-escalates → NotPrincipal<br>
+      liability assigned&nbsp;&nbsp;→ NotPrincipal<br>
+      undelegated action&nbsp;→ ActionNotAllowed
+    </p>
+    <p>Reproduce every one of them from your own phone, with no wallet, right now.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">06 / 06 · HONEST BOUNDARY</div>
+    <h2>What we will not claim.</h2>
+    <p>It moves <b>no value</b> — amounts are policy units. It proves <b>authorization</b>, not that the work happened.
+       Denials revert, so the chain records what passed, not what was blocked.</p>
+    <p>No post-quantum signatures. No Hedera anchoring. No reputation. Those are specified, not built.</p>
+    <p style="color:var(--ink)"><b>Register who the agent is and who is liable. Set what it may do. The chain refuses the rest.</b></p>
+  </section>
+
+</div>
+
+<div class="deck-nav">
+  <a href="/" style="color:var(--ink-faint)">← site</a>
+  <span id="pos">1 / 6</span>
+  <span style="color:var(--ink-faint)">↑↓ / space</span>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+const box = document.getElementById("slides");
+const pos = document.getElementById("pos");
+let i = 0;
+function go(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides[i].scrollIntoView({behavior:"smooth"});
+  pos.textContent = `${i+1} / ${slides.length}`;
+}
+addEventListener("keydown", e => {
+  if (["ArrowDown","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); go(i+1); }
+  if (["ArrowUp","PageUp","Backspace"].includes(e.key))     { e.preventDefault(); go(i-1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End")  go(slides.length-1);
+});
+// keep the counter honest when scrolled/swiped by hand
+new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { i = slides.indexOf(en.target); pos.textContent = `${i+1} / ${slides.length}`; }
+}), {threshold:.6}).observe ? slides.forEach(s =>
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { i = slides.indexOf(en.target); pos.textContent = `${i+1} / ${slides.length}`; }
+  }), {threshold:.6}).observe(s)) : null;
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo — MONAD | Gate</title>
+<meta name="description" content="Press a button and watch the deployed contract refuse. No wallet, no signing, no transaction.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html" aria-current="page">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html">Proof</a>
+</div></nav>
+
+<div class="wrap">
+  <section style="padding-bottom:1.5rem">
+    <p class="eyebrow">Scenario · overnight treasury rebalance bot</p>
+    <h1>Try to break it.</h1>
+    <p class="lede">
+      A fund runs a bot that rebalances every hour. Tonight the model glitches — and someone is also
+      trying to abuse it. Every button below sends a real <code>eth_call</code> to the deployed contract
+      on Monad testnet. <b>No wallet, no signing, nothing is spent.</b> The refusals are the chain's, not ours.
+    </p>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="console">
+      <div class="console-head"><span class="dot" id="dot"></span><span id="head">connected · monad testnet 10143</span></div>
+      <div class="console-body" id="out">
+        <div class="line info"><span class="tag">·</span><span class="txt">Pick a scenario. Results come back from the contract in about a second.</span></div>
+      </div>
+    </div>
+
+    <div class="scenarios">
+      <button class="sc" data-kind="deny" data-act="over">
+        <strong>The bot glitches and asks for 10× its limit</strong>
+        <em>executeGated · size 100 · cap 10</em>
+      </button>
+      <button class="sc" data-kind="allow" data-act="under">
+        <strong>Same bot, same action, inside policy</strong>
+        <em>executeGated · size 5 · cap 10</em>
+      </button>
+      <button class="sc" data-kind="deny" data-act="escalate">
+        <strong>Compromised bot raises its own cap to 1000</strong>
+        <em>setPolicy · called by the agent itself</em>
+      </button>
+      <button class="sc" data-kind="deny" data-act="impersonate">
+        <strong>A stranger makes someone else liable for their bot</strong>
+        <em>registerAgent · naming a principal who never consented</em>
+      </button>
+      <button class="sc" data-kind="deny" data-act="wrongaction">
+        <strong>The bot calls an action it was never delegated</strong>
+        <em>executeGated · DRAIN_TREASURY</em>
+      </button>
+      <button class="sc" data-kind="deny" data-act="boundary">
+        <strong>Walk the boundary — 9, 10, 11</strong>
+        <em>three calls · finds the exact edge of authority</em>
+      </button>
+    </div>
+
+    <div class="slider-row">
+      <label for="amt" class="mono" style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)">Ask for</label>
+      <input type="range" id="amt" min="0" max="30" value="7">
+      <output id="amtv">7</output>
+      <span id="pred" class="verdict allow">predicted allow</span>
+      <button class="sc" style="width:auto;flex:none;padding:.55rem .9rem" id="runamt"><strong style="margin:0">Ask the chain →</strong></button>
+    </div>
+    <p class="lede" style="font-size:.88rem;margin-top:.7rem">
+      The cap is <b>10</b>. Anything at or below passes; anything above is refused. The prediction is our
+      JavaScript guessing — the verdict in the console is the contract deciding.
+    </p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>What you just proved</h2>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Scenario</th><th>Contract's answer</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Over the cap</td><td class="mono">SpendCapExceeded</td><td>A blank-cheque wallet is the default failure mode for agents today</td></tr>
+          <tr><td>Agent self-escalates</td><td class="mono">NotPrincipal</td><td>Compromising the agent doesn't widen its authority</td></tr>
+          <tr><td>Stranger assigns liability</td><td class="mono">NotPrincipal</td><td>Liability must be accepted. This is the whole product.</td></tr>
+          <tr><td>Undelegated action</td><td class="mono">ActionNotAllowed</td><td>Scope is enumerated, not assumed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:1.3rem">
+      <b>Refusal is free.</b> A denial changes no state, so proving the gate says no costs nothing —
+      no key, no gas, no signature. That's why you can run this from a phone without asking us for anything.
+      Only a <em>yes</em> has to be paid for.
+    </div>
+    <div class="note" style="margin-top:.8rem;border-left-color:var(--ink-faint)">
+      <b>Honest boundary.</b> These are live <em>evaluations</em> against the deployed contract — real code,
+      real state, real revert data. They are not <em>settlements</em>: nothing is written. The attestations
+      counted on the <a href="/proof.html">proof page</a> are real mined transactions.
+    </div>
+  </section>
+
+  <footer>
+    Monad testnet · chain 10143 · unaudited · amounts are policy units, not MON.
+  </footer>
+</div>
+
+<script type="module">
+import { gate, ACTION_TRANSFER_MOCK, EXPLORER } from "/assets/app.js";
+const out = document.getElementById("out");
+const DRAIN = "4472e2d80f0cbfe1f4d05a4dcd0f0f5da7cbb6f18a1d5c5e2b3f9f37a4b0e6c1"; // keccak("DRAIN_TREASURY") prefix-safe placeholder
+
+function line(kind, tag, txt) {
+  const d = document.createElement("div");
+  d.className = "line " + kind;
+  d.innerHTML = `<span class="tag">${tag}</span><span class="txt"></span>`;
+  d.querySelector(".txt").textContent = txt;
+  out.appendChild(d); out.scrollTop = out.scrollHeight;
+  return d;
+}
+function clear(){ out.innerHTML = ""; }
+function render(res, label) {
+  if (res.network) return line("denied", "✕", res.human);
+  if (res.ok) {
+    line("allowed", "ALLOWED", label);
+    line("info", " ", "attestation id " + res.raw.slice(0, 26) + "…");
+  } else {
+    line("denied", "DENIED", label);
+    line("info", " ", res.signature || res.name || "reverted");
+    line("info", " ", res.human);
+  }
+}
+async function run(fn, label) {
+  document.querySelectorAll("button.sc").forEach(b => b.disabled = true);
+  line("run", "→", label);
+  try { render(await fn(), label); }
+  catch (e) { line("denied", "✕", "Call failed: " + (e?.message || e)); }
+  document.querySelectorAll("button.sc").forEach(b => b.disabled = false);
+}
+
+const ACTIONS = {
+  over:        () => run(() => gate.request(100), "agent requests size 100 against a cap of 10"),
+  under:       () => run(() => gate.request(5),   "agent requests size 5 against a cap of 10"),
+  escalate:    () => run(() => gate.selfEscalate(1000), "agent calls setPolicy on itself, cap 1000"),
+  impersonate: () => run(() => gate.impersonate(), "stranger registers a bot naming another principal"),
+  wrongaction: () => run(() => gate.request(5, DRAIN), "agent calls an action outside its allowlist"),
+  boundary:    async () => {
+    clear();
+    for (const n of [9, 10, 11]) await run(() => gate.request(n), `agent requests size ${n}`);
+    line("info", "·", "The edge of delegated authority is exactly where the principal put it.");
+  },
+};
+document.querySelectorAll("button.sc[data-act]").forEach(b =>
+  b.addEventListener("click", () => { if (b.dataset.act !== "boundary") clear(); ACTIONS[b.dataset.act](); }));
+
+const amt = document.getElementById("amt"), amtv = document.getElementById("amtv"), pred = document.getElementById("pred");
+function sync() {
+  amtv.textContent = amt.value;
+  const ok = Number(amt.value) <= 10;
+  pred.textContent = ok ? "predicted allow" : "predicted deny";
+  pred.className = "verdict " + (ok ? "allow" : "deny");
+}
+amt.addEventListener("input", sync); sync();
+document.getElementById("runamt").addEventListener("click", () => {
+  clear(); run(() => gate.request(Number(amt.value)), `agent requests size ${amt.value} against a cap of 10`);
+});
+</script>
+</body>
+</html>
