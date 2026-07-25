@@ -201,3 +201,36 @@ body::after{
 .pqc-strip-body b{color:var(--ink);font-weight:600}
 .pqc-strip-go{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
   color:var(--proof);white-space:nowrap;flex:none}
+
+/* ---- mobile ergonomics ------------------------------------------------
+   Measured at 375px: inline and footer links were 18px tall, the brand 35px,
+   and the amount slider a 16px track - all under the 44px touch minimum. The
+   eyebrow ran at 11.5px, below the 12px floor for readable running text.
+   Hit areas grow; nothing changes size visually. ---- */
+.slider-row input[type=range]{height:2.75rem}
+
+@media (max-width:34rem){
+  footer a,.lede a,p a,.note a{display:inline-block;padding-block:.4rem}
+  nav .brand{display:inline-flex;align-items:center;min-height:2.75rem}
+  .eyebrow{font-size:.78rem;letter-spacing:.11em}
+  .lede{line-height:1.68}
+  section{padding:2.5rem 0 2.7rem}
+  .stat{padding:.9rem 1rem}
+  .stat b{font-size:1.25rem}
+  .console-head{font-size:.78rem}
+}
+
+/* ---- horizontal scrollers need to look scrollable ----------------------
+   The proof and flow tables are wider than a phone. They scrolled, but with
+   no edge cue a reader cannot tell there is more to the right. Shadows appear
+   only on the side that has hidden content. ---- */
+.scroll{
+  background:
+    linear-gradient(to right,var(--surface) 30%,transparent) left center/2.5rem 100% no-repeat local,
+    linear-gradient(to left,var(--surface) 30%,transparent) right center/2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.3),transparent) left center/1rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.3),transparent) right center/1rem 100% no-repeat scroll,
+    var(--surface);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
