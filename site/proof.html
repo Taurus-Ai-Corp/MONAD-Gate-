@@ -6,7 +6,16 @@
 <title>Proof — MONAD | Gate</title>
 <meta name="description" content="Every claim, its verification state, and the command that proves it.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="Check it yourself">
+<meta property="og:description" content="Every claim, its verification state, and the command that settles it — including what this deliberately does not do.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://monad-gate.vercel.app/proof">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 </head>
 <body>
 
@@ -15,6 +24,7 @@
   <a class="link" href="/demo.html">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html" aria-current="page">Proof</a>
+  <a class="link" href="/pqc.html">Post-quantum</a>
 </div></nav>
 
 <div class="wrap">
@@ -61,7 +71,9 @@
               <td>Only a global counter exists. It cannot attribute actions to one agent.</td></tr>
           <tr><td>Moves value</td><td><span class="chip c-no">No</span></td>
               <td>Amounts are abstract policy units. Deliberate: a failed pilot cannot lose money.</td></tr>
-          <tr><td>Post-quantum signatures · Hedera anchoring</td><td><span class="chip c-no">No</span></td>
+          <tr><td>Post-quantum signature over the attestation</td><td><span class="chip c-proof">Proven</span></td>
+              <td>ML-DSA-65 (FIPS 204), long-lived published key — <a href="/pqc.html">verify it in your own browser</a>. Burner key: proves integrity and key continuity, not legal identity.</td></tr>
+          <tr><td>Hedera HCS anchoring</td><td><span class="chip c-no">No</span></td>
               <td>Specified in the roadmap, not implemented. Not claimed anywhere on this site.</td></tr>
         </tbody>
       </table>
@@ -116,7 +128,7 @@ cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
 </div>
 
 <script type="module">
-import { GATE, EXPLORER } from "/assets/app.js?v=2";
+import { GATE, EXPLORER } from "/assets/app.js?v=3";
 document.getElementById("explorer").href = `${EXPLORER}/address/${GATE}`;
 // No <video> element and no HEAD probe until a recording actually exists —
 // both were guaranteed 404s on a page whose whole point is verifiability.

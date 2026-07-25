@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post-quantum proof — MONAD | Gate</title>
+<meta name="description" content="An ML-DSA-65 signature over a real on-chain attestation, verified in your own browser against a published key.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="Post-quantum proof, verified in your browser">
+<meta property="og:description" content="An ML-DSA-65 signature over a real on-chain attestation, checked on your device against a published key.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://monad-gate.vercel.app/pqc">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/pqc.html" aria-current="page">Post-quantum</a>
+  <a class="link" href="/flow.html">Run of show</a>
+</div></nav>
+
+<div class="wrap">
+
+  <section style="padding-bottom:1rem">
+    <p class="eyebrow">ML-DSA-65 · NIST FIPS 204</p>
+    <h1>Verified in your browser.<br>Not on our word.</h1>
+    <p class="lede">
+      The attestation below is real and on Monad. The signature over it is a genuine
+      post-quantum signature, and <b>your browser is about to check it</b> — the verifier is
+      vendored into this page, the public key is published, and nothing here talks to a server
+      of ours to decide the answer.
+    </p>
+  </section>
+
+  <section style="padding-top:1rem">
+    <h2>The signed record</h2>
+    <p class="lede">A canonical JSON envelope over the on-chain attestation: sorted keys, no whitespace, so anyone can rebuild the exact bytes.</p>
+
+    <div class="pqc" style="margin-top:1.2rem">
+      <div class="pqc-row"><b>algorithm</b><span>ML-DSA-65 · NIST FIPS 204 · lattice-based, quantum-resistant</span></div>
+      <div class="pqc-row"><b>envelope</b><span id="f-canon">…</span></div>
+      <div class="pqc-row"><b>sha-256</b><span id="f-digest">…</span></div>
+      <div class="pqc-row"><b>signature</b><span id="f-sig">…</span></div>
+      <div class="pqc-row"><b>public key</b><span id="f-pub">…</span></div>
+      <div class="pqc-row"><b>monad tx</b><span><a id="f-tx" href="#" target="_blank" rel="noopener">…</a></span></div>
+
+      <div class="pqc-verdict" id="verdict">
+        <b id="v-label">checking…</b>
+        <span id="v-detail">loading the verifier</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="again">Verify again</button>
+        <button class="btn" id="tamper">Tamper with one byte</button>
+        <button class="btn" id="download">Download envelope + signature</button>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:1.3rem">
+      <b>Why "verify again" and "tamper" are both here.</b> A verification you can only watch
+      succeed proves nothing. Change a single character of the envelope and the same signature
+      must fail — that's the property worth demonstrating, and it runs on your machine.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>What this does and doesn't prove</h2>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Claim</th><th>State</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>The signature is a real ML-DSA-65 signature</td><td><span class="chip c-proof">Proven</span></td>
+              <td>3,309 bytes, the exact FIPS 204 size. Verified above, in your browser.</td></tr>
+          <tr><td>The envelope hasn't been altered since signing</td><td><span class="chip c-proof">Proven</span></td>
+              <td>Press <b>Tamper</b> — one changed character and verification fails.</td></tr>
+          <tr><td>The signing key is long-lived, not per-run</td><td><span class="chip c-proof">Proven</span></td>
+              <td>The public key is published here. An ephemeral key would prove integrity but attribute to nobody.</td></tr>
+          <tr><td>The attestation it covers is real and on-chain</td><td><span class="chip c-ok">Verified</span></td>
+              <td>Block 48038351 — open the transaction and compare the fields.</td></tr>
+          <tr><td>This key belongs to a specific legal entity</td><td><span class="chip c-no">No</span></td>
+              <td><b>Burner key for the demo.</b> There is no PKI, no certificate, no identity binding. It proves message integrity and continuity of one key — not who holds it.</td></tr>
+          <tr><td>The signature is anchored to Hedera HCS</td><td><span class="chip c-no">No</span></td>
+              <td>Specified, not built. Nothing here is anchored to a second ledger.</td></tr>
+          <tr><td>The contract itself uses PQC</td><td><span class="chip c-no">No</span></td>
+              <td>Monad, like every EVM chain, verifies ECDSA. The PQC layer signs the <em>record</em> of an action, not the transaction that caused it.</td></tr>
+          <tr><td>A quantum computer is involved</td><td><span class="chip c-no">No</span></td>
+              <td>ML-DSA is a <em>classical</em> algorithm believed resistant to quantum attack. It runs on ordinary CPUs. This is post-quantum cryptography, not quantum computing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:1.3rem;border-left-color:var(--ink-faint)">
+      <b>Why sign at all, if the chain is already immutable?</b> Monad proves a transaction happened.
+      It doesn't prove that <em>this</em> summary of it is the one we published, or that it wasn't
+      rewritten before reaching an auditor. A signature over a canonical envelope is what survives
+      leaving the chain — and doing it with a post-quantum algorithm means a record signed today
+      still verifies under an adversary who has a quantum computer tomorrow.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Reproduce it without us</h2>
+    <p class="lede">Everything needed is public. This uses the same library this page vendored.</p>
+    <div class="console" style="margin-top:1rem">
+      <div class="console-body"><pre style="margin:0;white-space:pre-wrap"><code>npm i @noble/post-quantum
+
+curl -s https://monad-gate.vercel.app/assets/attestation.json &gt; a.json
+
+node --input-type=module -e '
+import { ml_dsa65 } from "@noble/post-quantum/ml-dsa";
+import { readFileSync } from "node:fs";
+const a = JSON.parse(readFileSync("a.json","utf8"));
+const hex = h =&gt; Uint8Array.from(Buffer.from(h,"hex"));
+const msg = new TextEncoder().encode(a.canonical);
+console.log("verify:", ml_dsa65.verify(hex(a.publicKey), msg, hex(a.signature)));
+'
+# -&gt; verify: true</code></pre></div>
+    </div>
+  </section>
+
+  <footer>
+    ML-DSA-65 · NIST FIPS 204 · verifier vendored from @noble/post-quantum, no CDN.<br>
+    Burner signing key — proves integrity and key continuity, not legal identity.<br>
+    Monad testnet · chain 10143 · unaudited · not investment, trading or legal advice.
+  </footer>
+</div>
+
+<script type="module">
+import { ml_dsa65 } from "/assets/mldsa.js?v=1";
+import { EXPLORER } from "/assets/app.js?v=3";
+
+const $ = id => document.getElementById(id);
+const hex = h => Uint8Array.from(h.match(/../g).map(b => parseInt(b, 16)));
+const short = (h, n = 34) => h.length > n ? h.slice(0, n) + "…" : h;
+
+let att = null;
+
+function verdict(ok, detail) {
+  const box = $("verdict");
+  box.className = "pqc-verdict" + (ok ? "" : " bad");
+  $("v-label").textContent = ok ? "✓ signature valid" : "✗ signature rejected";
+  $("v-detail").textContent = detail;
+}
+
+async function load() {
+  att = await (await fetch("/assets/attestation.json?v=1")).json();
+  $("f-canon").textContent  = short(att.canonical, 96);
+  $("f-digest").textContent = "sha256:" + att.digest;
+  $("f-sig").textContent    = short(att.signature) + `  (${att.signature.length / 2} bytes)`;
+  $("f-pub").textContent    = short(att.publicKey) + `  (${att.publicKey.length / 2} bytes)`;
+  const tx = att.envelope.monadTx;
+  $("f-tx").textContent = short(tx, 30);
+  $("f-tx").href = `${EXPLORER}/tx/${tx}`;
+  run(att.canonical, "as published");
+}
+
+function run(message, note) {
+  const t0 = performance.now();
+  const ok = ml_dsa65.verify(hex(att.publicKey), new TextEncoder().encode(message), hex(att.signature));
+  const ms = (performance.now() - t0).toFixed(1);
+  verdict(ok, ok
+    ? `${note} — checked against the published key on this device in ${ms} ms`
+    : `${note} — the envelope no longer matches the signature`);
+}
+
+$("again").addEventListener("click", () => run(att.canonical, "as published"));
+
+$("tamper").addEventListener("click", () => {
+  // Change the attested amount from 5 to 6. One character.
+  const bad = att.canonical.replace('"amount":"5"', '"amount":"6"');
+  $("f-canon").textContent = short(bad, 96);
+  run(bad, "amount changed from 5 to 6");
+});
+
+$("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(att, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "monad-gate-attestation.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+load().catch(e => verdict(false, "could not load the attestation: " + e.message));
+</script>
+</body>
+</html>
