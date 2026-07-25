@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/demo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,8 +26,6 @@
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
   <a class="link" href="/pqc.html">Post-quantum</a>
-  <a class="link" href="/flow.html">Run of show</a>
-  <a class="link" href="/script.html">Script</a>
 </div></nav>
 
 <main id="main"><div class="wrap">
@@ -130,7 +128,7 @@
 </div></main>
 
 <script type="module">
-import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=8";
+import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=9";
 const out = document.getElementById("out");
 
 // Built node-by-node rather than via innerHTML: everything rendered here
@@ -159,9 +157,9 @@ function verifyLine(settled) {
     return a;
   };
   txt.append("verify independently — ");
-  txt.append(link(`${EXPLORER}/address/${GATE}#readContract`, "read the contract yourself"));
+  txt.append(link(`${SOURCIFY}/files/any/${CHAIN_ID}/${GATE}`, "read the verified source"));
   txt.append(" · ");
-  txt.append(link(`${SOURCIFY}/files/any/${CHAIN_ID}/${GATE}`, "verified source"));
+  txt.append(link(`${EXPLORER}/address/${GATE}`, "the contract on the explorer"));
   if (settled) {
     txt.append(" · ");
     txt.append(link(`${EXPLORER}/tx/${SETTLED_TX}`, "a real settled attestation"));

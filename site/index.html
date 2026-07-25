@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,8 +26,6 @@
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
   <a class="link" href="/pqc.html">Post-quantum</a>
-  <a class="link" href="/flow.html">Run of show</a>
-  <a class="link" href="/script.html">Script</a>
 </div></nav>
 
 <main id="main"><div class="wrap">
@@ -238,7 +236,7 @@
 </div></main>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=8";
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=9";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 $("s-meta").textContent = "contract " + GATE;

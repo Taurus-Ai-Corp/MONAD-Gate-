@@ -1,7 +1,7 @@
 {
   "chainId": 10143,
   "rpcUrl": "https://testnet-rpc.monad.xyz",
-  "gate": "0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
+  "gate": "0x6e93CE34DB89Cf14C1846Ea65967f5506477F908",
   "explorerBase": "https://testnet.monadscan.com",
   "actionIdTransferMock": "0x51eb1c386950e1c31f854f7cb2a140bf1b0ce3b0ad0d1f1f8ae197e77912cdc1",
   "deployerPrincipal": "0xae06174FFd44850FAC43cf8F7D0ECB0848678071",
@@ -9,12 +9,11 @@
   "deployment": {
     "network": "monad-testnet",
     "chainId": 10143,
-    "contract": "0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
-    "deployTx": "0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee",
-    "deployBlock": 48036909,
+    "contract": "0x6e93CE34DB89Cf14C1846Ea65967f5506477F908",
+    "deployBlock": 48064719,
     "gasUsed": 1199511,
     "deployer": "0xae06174FFd44850FAC43cf8F7D0ECB0848678071",
-    "deployedAt": "2026-07-26",
+    "deployedAt": "2026-07-25",
     "solc": "0.8.24+commit.e11b9ed9",
     "optimizer": {
       "enabled": true,
@@ -22,11 +21,13 @@
     },
     "forge": "1.7.1-monad-v1.0.0",
     "commit": "a34d85f45ce47f207a61571ef5fde15c3e0f29f7",
-    "abiSha256": "7f95d3424a74029ac989fab81439abedfc51ecc81aff4ee0d41d6aaa85bb91fa",
-    "sourceVerified": false,
-    "explorer": {
-      "contract": "https://testnet.monadscan.com/address/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
-      "deployTx": "https://testnet.monadscan.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee"
-    }
+    "sourceVerified": true,
+    "sourceVerification": {
+      "provider": "sourcify",
+      "match": "full",
+      "api": "https://sourcify-api-monad.blockvision.org",
+      "files": "https://sourcify-api-monad.blockvision.org/files/any/10143/0x6e93CE34DB89Cf14C1846Ea65967f5506477F908"
+    },
+    "note": "BE-1b build: ActionAttested carries a trailing uint256 nonce, so attestationId is recomputable from the log alone. topic0 = 0x105490835e09fec1e988c1d78d464c38cd0460d8d7463ee89590dd64b82891ac"
   }
 }

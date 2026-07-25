@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backstage — MONAD | Gate</title>
+<style>
+:root{
+  --paper:#F1F2F5; --surface:#FFFFFF; --ink:#15171D; --ink-soft:#565C69;
+  --ink-faint:#666D7C; --rule:#D5D8E0; --rule-soft:#E4E6EC;
+  --accent:#5641E0; --accent-soft:#E9E5FE;
+  --allow:#2F6B4F; --allow-bg:#E4F0EA;
+  --proof:#0E7490; --proof-bg:#DDF3F9; --proof-line:#7FCBDE;
+  --deny:#8C2F2F;  --deny-bg:#F6E6E6; 
+  --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0E091C; --surface:#171232; --ink:#E9E6F5; --ink-soft:#9E98B8;
+    --ink-faint:#8A84A8; --rule:#2A2350; --rule-soft:#1F1940;
+    --accent:#6E54FF; --accent-soft:#221B47;
+    --allow:#6FBF95; --allow-bg:#14271E;
+    --proof:#85E6FF; --proof-bg:#0C2733; --proof-line:#1D5060;
+    --deny:#E08585;  --deny-bg:#2B1616; 
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:56rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+nav{border-bottom:1px solid var(--rule);background:var(--surface);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;align-items:center;gap:1.4rem;height:3.4rem}
+nav .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .brand .bar{color:var(--accent);font-weight:400;padding:0 .1em}
+nav a.link{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
+nav a.link:hover,nav a.link[aria-current="page"]{color:var(--accent)}
+
+/* headings */
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5.5vw,3rem);line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0 0 .4rem;text-wrap:balance}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .8rem}
+.lede{color:var(--ink-soft);max-width:62ch;margin:.5rem 0 0;text-wrap:pretty}
+p{text-wrap:pretty}
+section{padding:3rem 0 3.4rem}
+.rule{border:none;border-top:1px solid var(--rule);margin:0}
+
+/* live state strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.stat{background:var(--surface);padding:.85rem 1rem}
+.stat b{display:block;font-family:var(--mono);font-size:1.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.stat.live b{color:var(--allow)}
+
+/* console */
+.console{background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.console-head{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;border-bottom:1px solid var(--rule-soft);font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--allow);flex:none}
+.console-body{padding:1rem;min-height:8rem;font-family:var(--mono);font-size:.84rem;line-height:1.7;overflow-x:auto}
+.line{display:flex;gap:.6rem;padding:.15rem 0}
+.line .tag{flex:none;font-weight:700;letter-spacing:.05em}
+.line.denied .tag{color:var(--deny)} .line.allowed .tag{color:var(--allow)}
+.line.info .tag{color:var(--ink-faint)} .line.run .tag{color:var(--accent)}
+.line .txt{color:var(--ink-soft);word-break:break-word}
+.line .txt a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.line.denied .txt,.line.allowed .txt{color:var(--ink)}
+
+/* scenario buttons */
+.scenarios{display:grid;gap:.7rem;margin:1.3rem 0 0}
+@media(min-width:44rem){.scenarios{grid-template-columns:1fr 1fr}}
+button.sc{
+  display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:3px;padding:.8rem .95rem;
+  transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1);
+}
+button.sc:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+button.sc:active{transform:translateY(1px) scale(.995)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.cta:active{transform:translateY(1px)}
+button.sc[data-kind="deny"]:hover{border-color:var(--deny);background:color-mix(in srgb,var(--deny) 8%,var(--surface))}
+button.sc[data-kind="allow"]:hover{border-color:var(--allow);background:color-mix(in srgb,var(--allow) 8%,var(--surface))}
+button.sc strong{display:block;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+button.sc em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+button.sc:disabled{opacity:.5;cursor:wait}
+
+/* slider */
+.slider-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:1rem}
+.slider-row input[type=range]{flex:1 1 14rem;accent-color:var(--accent);color:var(--ink)}
+.slider-row output{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.1rem;min-width:3.5rem}
+.verdict{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:.25em .6em;border-radius:2px}
+.verdict.allow{background:var(--allow-bg);color:var(--allow)}
+.verdict.deny{background:var(--deny-bg);color:var(--deny)}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:32rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+code,.mono{font-family:var(--mono);font-size:.85em;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-family:var(--mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:.2em .55em;border-radius:2px;white-space:nowrap}
+.c-ok{background:var(--allow-bg);color:var(--allow)}
+.c-no{background:var(--deny-bg);color:var(--deny)}
+.c-un{background:var(--accent-soft);color:var(--accent)}
+
+/* cards / notes */
+.note{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));border-radius:3px;padding:.85rem 1rem;color:var(--ink-soft);font-size:.93rem}
+.note b{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:#fff;padding:.7em 1.2em;border-radius:3px;transition:background-color .18s cubic-bezier(.22,1,.36,1)}
+.cta:hover{background:color-mix(in srgb,var(--accent) 86%,#fff)}
+@media (prefers-color-scheme:dark){.cta{color:#0F1116}}
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding:1.6rem 0 3rem;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);line-height:1.8}
+
+/* video */
+.frame{position:relative;padding-top:56.25%;background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--ink-faint);font-family:var(--mono);font-size:.8rem;text-align:center;padding:1rem}
+
+/* deck */
+body.deck{overflow:hidden}
+.slides{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,6vw,5rem);border-bottom:1px solid var(--rule)}
+.slide .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);margin-bottom:1.2rem}
+.slide h2{font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.12;margin-bottom:1rem}
+.slide p{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--ink-soft);max-width:46ch;margin:0 0 .8rem}
+.deck-nav{position:fixed;bottom:1.1rem;right:1.3rem;display:flex;gap:.5rem;align-items:center;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:.4rem .7rem;z-index:20}
+.deck-nav a{text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- cryptographic proof. Cyan appears nowhere else on the site. ---- */
+.c-proof{background:var(--proof-bg);color:var(--proof)}
+.pqc{background:var(--surface);border:1px solid var(--proof-line);border-radius:4px;padding:1.1rem 1.2rem}
+.pqc-row{display:flex;gap:.9rem;align-items:baseline;padding:.32rem 0;font-family:var(--mono);font-size:.82rem;border-bottom:1px solid var(--rule-soft)}
+.pqc-row:last-child{border-bottom:none}
+.pqc-row b{flex:none;width:8.5rem;color:var(--ink-faint);font-weight:600;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.pqc-row span{word-break:break-all;color:var(--ink)}
+.pqc-verdict{display:flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.8rem 1rem;border-radius:3px;background:var(--proof-bg);border:1px solid var(--proof-line)}
+.pqc-verdict.bad{background:var(--deny-bg);border-color:var(--deny-line,var(--deny))}
+.pqc-verdict b{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--proof)}
+.pqc-verdict.bad b{color:var(--deny)}
+.pqc-verdict span{font-size:.9rem;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;font:inherit;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--proof-line);border-radius:3px;padding:.6rem 1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1)}
+.btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
+/* ---- hero: the generated plate sits behind the type, faded so contrast holds ---- */
+.hero{position:relative}
+.hero::before{
+  content:"";position:absolute;inset:-2rem -2rem 0 -2rem;z-index:-1;
+  background:url("/assets/img/hero.jpg") center right/cover no-repeat;
+  opacity:.42;
+  -webkit-mask-image:linear-gradient(to bottom,#000 34%,transparent 88%),linear-gradient(to right,transparent 34%,#000 74%);
+  mask-image:linear-gradient(to bottom,#000 34%,transparent 88%),linear-gradient(to right,transparent 34%,#000 74%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+@media (prefers-color-scheme:light){.hero::before{opacity:.14}}
+:root[data-theme="light"] .hero::before{opacity:.14}
+.slides{background:url("/assets/img/deck-bg.jpg") center/cover fixed no-repeat}
+.slide{background:linear-gradient(to right,var(--paper) 0%,color-mix(in srgb,var(--paper) 88%,transparent) 62%,transparent 100%)}
+
+/* ---- accessibility: keyboard users need a way past the nav ---- */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;
+  padding:.7rem 1.1rem;font-family:var(--mono);font-size:.78rem;border-radius:0 0 3px 0}
+.skip:focus{left:0}
+@media (prefers-color-scheme:dark){.skip{color:#0E091C}}
+
+/* ---- grain: 1px of texture so the dark ground isn't sterile flat ---- */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:light){body::after{opacity:.018}}
+
+/* ---- loading: a pulse reads as "working", three dots read as "broken" ---- */
+.stat b[data-loading]{color:var(--ink-faint);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.stat b[data-loading]{animation:none}}
+
+/* ---- narrow viewports: five nav links did not fit at 375px and the last one
+   ("Run of show") was unreachable off the right edge. ---- */
+@media (max-width:34rem){
+  nav .wrap{gap:.55rem;height:auto;padding-top:.15rem;padding-bottom:.15rem;flex-wrap:wrap}
+  nav .brand{width:100%;margin-right:0;padding-top:.5rem}
+  nav a.link{font-size:.68rem;letter-spacing:.02em;min-height:2.75rem}
+}
+
+/* ---- the post-quantum strip: same object on every page it matters ---- */
+.pqc-strip{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;text-decoration:none;
+  background:var(--proof-bg);border:1px solid var(--proof-line);
+  border-radius:3px;padding:.85rem 1.05rem;margin:1.4rem 0;
+  transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1)}
+.pqc-strip:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--proof-bg))}
+.pqc-strip-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:700;color:var(--proof);background:var(--surface);padding:.28em .6em;border-radius:2px;flex:none}
+.pqc-strip-body{flex:1 1 20rem;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+.pqc-strip-body b{color:var(--ink);font-weight:600}
+.pqc-strip-go{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--proof);white-space:nowrap;flex:none}
+
+
+  .beat{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2rem}
+  .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  .beat-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem}
+  .clock{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:.24em .55em;border-radius:2px;white-space:nowrap}
+  .who{font-family:var(--mono);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint)}
+  .beat h3{flex:1 1 14rem}
+  .say{font-family:var(--serif);font-size:1.06rem;line-height:1.55;border-left:2px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.8rem 0;color:var(--ink)}
+  .do{display:grid;gap:.4rem;margin:.9rem 0 0}
+  .do div{display:flex;gap:.7rem;align-items:baseline;font-size:.92rem;color:var(--ink-soft)}
+  .do b{font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);flex:none;width:5.2rem}
+  .artifact{margin-top:.9rem;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:.7rem .9rem;font-family:var(--mono);font-size:.76rem;overflow-x:auto}
+  .artifact a{word-break:break-all}
+  .artifact span.k{color:var(--ink-faint);display:inline-block;min-width:7.5rem}
+  .warn{border-left:2px solid var(--deny)}
+
+
+  .beat{border-top:1px solid var(--rule);padding-top:1.2rem;margin-top:1.8rem;break-inside:avoid}
+  .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  .head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .clock{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);padding:.24em .55em;border-radius:2px;white-space:nowrap}
+  .head h3{flex:1 1 12rem;font-size:1.1rem}
+  .say{font-family:var(--serif);font-size:1.12rem;line-height:1.6;border-left:2px solid var(--accent);
+    padding:.2rem 0 .2rem 1rem;margin:.7rem 0;color:var(--ink)}
+  .do{font-size:.9rem;color:var(--ink-soft);margin:.6rem 0 0;display:flex;gap:.7rem;align-items:baseline}
+  .do b{font-family:var(--mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-faint);flex:none;width:4.6rem}
+  .big-idea{background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--proof);
+    padding:1.2rem 1.3rem;margin:1.6rem 0}
+  .big-idea p{font-family:var(--serif);font-size:1.15rem;line-height:1.55;margin:0;color:var(--ink)}
+  @media print{
+    nav,footer,.noprint{display:none!important}
+    body{background:#fff;color:#111;font-size:11pt}
+    body::after{display:none}
+    .say{border-left-color:#666}
+    .beat{border-top-color:#ddd}
+    .big-idea{border-color:#ccc;border-left-color:#666;background:#fafafa}
+    a{color:#111;text-decoration:none}
+    .wrap{max-width:none;padding:0}
+    section{padding:0 0 1rem}
+  }
+
+/* self-contained: no external assets, opens straight from disk */
+body::after{display:none}
+.hero::before{display:none}
+.slides{background:none}
+.tabs{display:flex;gap:.5rem;margin:1.5rem 0 0;flex-wrap:wrap}
+.tabs button{font:inherit;cursor:pointer;font-family:var(--mono);font-size:.74rem;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink);background:var(--surface);border:1px solid var(--rule);
+  border-radius:3px;padding:.6rem 1rem;min-height:2.75rem}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.panel[hidden]{display:none}
+@media print{.tabs,.warnbar{display:none!important} .panel[hidden]{display:block!important}
+  body{background:#fff;color:#111} a{color:#111}}
+.warnbar{background:var(--deny-bg);border:1px solid var(--deny);border-radius:3px;
+  padding:.7rem 1rem;margin:1.2rem 0;font-size:.9rem;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="padding:2rem 0 0">
+    <p class="eyebrow">Internal · not published</p>
+    <h1>Backstage</h1>
+    <p class="lede">Run of show and the plain-English script, in one file. This is not on the
+      public site — it contains stage directions and what to say, which is not judge-facing material.</p>
+    <div class="warnbar"><b>Keep this local.</b> Open it from disk. It is deliberately absent from
+      monad-gate.vercel.app.</div>
+    <div class="tabs">
+      <button aria-pressed="true"  data-panel="p-flow">Run of show</button>
+      <button aria-pressed="false" data-panel="p-script">3-minute script</button>
+      <button onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+</div>
+
+<div class="panel" id="p-flow"><div class="wrap">
+
+  <section style="padding-bottom:1rem">
+    <p class="eyebrow">Run of show · 6 minutes</p>
+    <h1>Every beat, what to say, and the artifact behind it.</h1>
+    <p class="lede">
+      Nothing on this page is a mock-up. Each beat names the exact transaction, hash or address it rests on,
+      and the strip below re-checks the chain and the source registry every time this page loads.
+    </p>
+  </section>
+
+  <section style="padding-top:1rem">
+    <h2>Verified live, right now</h2>
+    <div class="stats" id="stats" style="margin-top:1rem">
+      <div class="stat"><b id="s-chain">…</b><span>chain id</span></div>
+      <div class="stat"><b id="s-cap" data-loading>…</b><span>policy cap</span></div>
+      <div class="stat"><b id="s-att" data-loading>…</b><span>attestations</span></div>
+      <div class="stat live"><b id="s-src" data-loading>…</b><span>source match</span></div>
+    </div>
+    <p class="lede mono" style="font-size:.78rem;margin-top:.8rem" id="s-meta">reading chain…</p>
+  </section>
+
+
+  <a class="pqc-strip" href="/pqc.html">
+    <span class="pqc-strip-tag">Post-quantum</span>
+    <span class="pqc-strip-body"><b>Every attestation is signed with ML-DSA-65 (NIST FIPS 204)</b> —
+      a long-lived published key, verified in your own browser, not on our server.</span>
+    <span class="pqc-strip-go">Verify it →</span>
+  </a>
+
+  <hr class="rule">
+
+  <section>
+    <h2>The artifact chain</h2>
+    <p class="lede">Four real transactions. Every one opens on MonadScan; none of them is ours to fake.</p>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Step</th><th>Block</th><th>Transaction</th></tr></thead>
+        <tbody>
+          <tr><td><b>Deploy</b><br><span class="evidence">1,199,511 gas</span></td><td class="mono">48036909</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee" target="_blank" rel="noopener">0xe8d13852…75ee</a></td></tr>
+          <tr><td><b>AgentRegistered</b><br><span class="evidence">principal signs the binding</span></td><td class="mono">48038290</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0xf8b86a234b8fa289e1fdde7a8c19419bc108a7d1c5b8a6f0247824484c30c8c0" target="_blank" rel="noopener">0xf8b86a23…c8c0</a></td></tr>
+          <tr><td><b>PolicySet</b><br><span class="evidence">cap 10 · TRANSFER_MOCK · active</span></td><td class="mono">48038298</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0x0698117d27bfacbe0d0a4a8dcf4c69259d2c6113ca3583292cc5e9da03831dbb" target="_blank" rel="noopener">0x0698117d…1dbb</a></td></tr>
+          <tr><td><b>ActionAttested</b><br><span class="evidence">the receipt · 124,348 gas</span></td><td class="mono">48064719</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0x3f710906295a12e8c6a344b5c09b06f89576017b23a2e8076a55f67360eca08c" target="_blank" rel="noopener">0x06366487…f982</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="artifact" style="margin-top:1rem">
+      <div><span class="k">attestationId</span>0x9a1a20caba8a36f835c860d24e9d9bf378490ae56cfc85bd0815454d5eadb8b6</div>
+      <div><span class="k">agent</span>0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030</div>
+      <div><span class="k">principal</span>0xae06174FFd44850FAC43cf8F7D0ECB0848678071</div>
+      <div><span class="k">actionId</span>0x51eb1c38…12cdc1 &nbsp;= keccak256("TRANSFER_MOCK")</div>
+      <div><span class="k">amount</span>5 &nbsp;(against a cap of 10)</div>
+      <div><span class="k">resultHash</span>0x91aec0aded0dbe29f4973f095e6b3d7c496dbafda75efcdc0a11ddd967a3fbae</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Beats</h2>
+    <p class="lede">Times are cumulative. If you are running long, cut beat 5 — never beat 3.</p>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">0:00</span><h3>Frame the problem</h3><span class="who">Tejas</span></div>
+      <p class="say">"Agents can already plan and call tools. The moment one needs to spend, it either freezes and waits for a human, or it runs with a human's hot wallet. Nobody's shipping the middle."</p>
+      <div class="do">
+        <div><b>Show</b><span>Nothing — say it to the room, not the screen.</span></div>
+        <div><b>Don't</b><span>Open with the product. The gap has to land first.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">0:30</span><h3>Identity — who acts, who is on the hook</h3><span class="who">Tejas</span></div>
+      <p class="say">"This is Atlas. It's a wallet, registered on Monad to a human principal — and the principal signed that binding themselves. You cannot name someone else as liable for your bot."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>monad-gate.vercel.app</code> — the live state strip</span></div>
+        <div><b>Point at</b><span>The principal address, read from chain on page load</span></div>
+        <div><b>If asked</b><span>"Registration reverts unless the principal is the caller."</span></div>
+      </div>
+      <div class="artifact"><span class="k">proof</span><a href="https://testnet.monadscan.com/tx/0xf8b86a234b8fa289e1fdde7a8c19419bc108a7d1c5b8a6f0247824484c30c8c0" target="_blank" rel="noopener">AgentRegistered · block 48038290</a></div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">1:00</span><h3>Policy — the ceiling</h3><span class="who">Tejas</span></div>
+      <p class="say">"The principal set the rules on-chain: one allowed action, a cap of ten. Units, not MON — this contract deliberately holds no money. It authorises; it doesn't custody."</p>
+      <div class="do">
+        <div><b>Show</b><span>The cap and action id on the state strip</span></div>
+        <div><b>Say exactly</b><span>"policy units" — never "10 MON". The contract transfers nothing.</span></div>
+      </div>
+      <div class="artifact"><span class="k">proof</span><a href="https://testnet.monadscan.com/tx/0x0698117d27bfacbe0d0a4a8dcf4c69259d2c6113ca3583292cc5e9da03831dbb" target="_blank" rel="noopener">PolicySet · block 48038298</a></div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">1:30</span><h3>Deny — the beat that wins the room</h3><span class="who">Tejas clicks · Effin narrates</span></div>
+      <p class="say">"Tonight the model glitches and asks for ten times its limit. Watch — I'm not signing anything, there's no wallet connected. The contract refuses."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/demo</code> → <b>"The bot glitches and asks for 10× its limit"</b></span></div>
+        <div><b>Expect</b><span class="mono">DENIED · SpendCapExceeded(100, 10)</span></div>
+        <div><b>Effin</b><span>"That refusal came from Monad, not from our front-end. Anyone here can reproduce it from their own phone."</span></div>
+        <div><b>Then</b><span>Click "Same bot, inside policy" → ALLOWED, attestation id appears</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">2:30</span><h3>The two nobody else demos</h3><span class="who">Tejas clicks</span></div>
+      <p class="say">"Now the interesting part. The bot gets compromised and tries to raise its own cap — refused. And a stranger tries to make our principal liable for their bot — refused. An agent can't widen its own authority, and liability has to be accepted, not assigned."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/demo</code> → "Compromised bot raises its own cap", then "A stranger makes someone else liable"</span></div>
+        <div><b>Expect</b><span class="mono">NotPrincipal</span> on both</div>
+        <div><b>Why it lands</b><span>Everyone demos a spend cap. Almost nobody demos privilege escalation and liability spoofing.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">3:30</span><h3>Prove — hand it to them</h3><span class="who">Effin</span></div>
+      <p class="say">"Here's a real attestation on the explorer. And the source is verified on Sourcify — a full match against the deployed bytecode. You're not trusting our build; you can compile it yourself."</p>
+      <div class="do">
+        <div><b>Show</b><span>MonadScan tx page, then <code>/proof</code></span></div>
+        <div><b>Say</b><span>"No owner. No admin function. No upgrade path. We cannot override a policy either."</span></div>
+      </div>
+      <div class="artifact">
+        <div><span class="k">receipt</span><a href="https://testnet.monadscan.com/tx/0x3f710906295a12e8c6a344b5c09b06f89576017b23a2e8076a55f67360eca08c" target="_blank" rel="noopener">ActionAttested · block 48064719</a></div>
+        <div><span class="k">contract</span><a href="https://testnet.monadscan.com/address/0x6e93CE34DB89Cf14C1846Ea65967f5506477F908" target="_blank" rel="noopener">0x7feaAb7D…37C2</a></div>
+        <div><span class="k">source</span><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x6e93CE34DB89Cf14C1846Ea65967f5506477F908" target="_blank" rel="noopener">Sourcify — full match</a></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">4:30</span><h3>The honest boundary</h3><span class="who">Effin</span></div>
+      <p class="say">"What this doesn't do: it moves no value, and the result hash is supplied by the agent — so it proves authorization, not that the work happened. No post-quantum signatures, no Hedera anchoring, no reputation. Those are specified, not built. I'd rather tell you than have you find it."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/proof</code> — the rows marked <span class="chip c-no">No</span></span></div>
+        <div><b>Why</b><span>The falsifiable claims are what make the verified ones credible.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">5:15</span><h3>Close</h3><span class="who">Tejas</span></div>
+      <p class="say">"Your agent's mistakes are already your problem. Register who acts and who's liable, set what it may do, and the chain refuses the rest. That's live on Monad testnet tonight."</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Keys and addresses</h2>
+    <p class="lede">All public. No private key appears here, on the site, or in the repo.</p>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Role</th><th>Address</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td><b>Contract</b></td><td class="mono">0x7feaAb7D…37C2</td><td>No owner, no admin, no upgrade path</td></tr>
+          <tr><td><b>Agent</b> "Atlas"</td><td class="mono">0xd00e55Da…2030</td><td>Signs <code>executeGated</code>. Bounded by policy.</td></tr>
+          <tr><td><b>Principal</b></td><td class="mono">0xae06174F…8071</td><td>Sole authority over policy. Deployed the contract.</td></tr>
+          <tr><td>Stranger (demo)</td><td class="mono">0x0000…dEaD</td><td>The burn address, used to show impersonation failing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>If something breaks</h2>
+    <div class="note warn" style="margin-top:1rem">
+      <b>The site won't load.</b> Run <code>./demo.sh</code> from the repo — same five scenarios, terminal only,
+      no wallet and no browser. It reads the same contract.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>The RPC is slow or down.</b> The page times out in 6 seconds and fails over to a second endpoint
+      automatically. If both are gone, say so and open the MonadScan links above — the transactions are already mined.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>A judge asks "is that a real transaction?"</b> The deny is an <code>eth_call</code> — a live evaluation
+      against the deployed contract, not a settlement. The four transactions in the artifact chain above are
+      real and mined. Say the difference plainly; don't blur it.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>Never say.</b> "10 MON" · "proof of what the agent did" · "immutable audit trail" · "reputation" ·
+      "post-quantum". Each one is falsifiable in under a minute by anyone in that room.
+    </div>
+  </section>
+
+  <footer>
+    Monad testnet · chain 10143 · unaudited · amounts are policy units, not MON.<br>
+    Source verified on Sourcify (full match). Explorer links use MonadScan.<br>
+    Not investment, trading or legal advice.
+  </footer>
+</div></div>
+<div class="panel" id="p-script" hidden><div class="wrap">
+
+  <section>
+    <p class="eyebrow">Three minutes · plain English</p>
+    <h1>How to explain this to anyone.</h1>
+    <p class="lede">
+      No jargon. One idea people already understand, then show the thing working.
+      Read the lines in the boxes more or less as written — they've been kept short on purpose.
+    </p>
+    <p class="noprint" style="margin-top:1.2rem">
+      <button class="btn" onclick="window.print()">Print / save as PDF</button>
+    </p>
+  </section>
+
+  <section style="padding-top:0">
+
+    <div class="big-idea">
+      <p><b>The whole idea in one sentence:</b> we gave an AI assistant a company card with a
+      spending limit — and the limit is enforced by the bank, not by the assistant.</p>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:00</span><h3>Start with something familiar</h3></div>
+      <p class="say">
+        "If you hire an assistant and give them a company card, you do two things. You set a limit,
+        and the bank enforces it. You don't have to trust them to stop — the card just stops working."
+      </p>
+      <div class="do"><b>Show</b><span>Nothing yet. Say it to the room.</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:20</span><h3>Now the problem</h3></div>
+      <p class="say">
+        "Companies are now handing that card to software. An AI agent that books things, pays for things,
+        moves money — running overnight, with nobody watching. But there's no limit on the card,
+        and there's no bank. If the software makes a mistake at 3am, nothing stops it."
+      </p>
+      <div class="do"><b>Examples</b><span>"A bot that rebalances a fund every hour. A bot that buys its own computing power. A bot that pays suppliers."</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:45</span><h3>What we built</h3></div>
+      <p class="say">
+        "We built the missing card limit. Before the software can do anything, it has to ask.
+        And the thing that answers isn't our app — it's a public network that we don't control
+        and can't override. Even we can't turn it off."
+      </p>
+      <div class="do"><b>Show</b><span>The site, front page</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">1:05</span><h3>Show it saying no — this is the important bit</h3></div>
+      <p class="say">
+        "Here's the bot. Its limit is ten. Watch — I'll have it ask for a hundred, like a bug would."
+      </p>
+      <div class="do"><b>Click</b><span>"The bot glitches and asks for 10× its limit"</span></div>
+      <p class="say">
+        "Refused. And notice I didn't sign in, I didn't connect a wallet, I didn't pay anything.
+        Anyone here can do this on their own phone right now."
+      </p>
+      <div class="do"><b>Then</b><span>Click "Same bot, inside policy" → it goes through</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">1:45</span><h3>The two nobody else shows</h3></div>
+      <p class="say">
+        "Now the interesting part. Say someone steals the bot's password. The first thing they'd try
+        is raising its own limit."
+      </p>
+      <div class="do"><b>Click</b><span>"Compromised bot raises its own cap" → refused</span></div>
+      <p class="say">
+        "It can't. Only the person who took responsibility can change the limit. And that person had to
+        agree — you can't put someone else's name down as responsible for your software."
+      </p>
+      <div class="do"><b>Click</b><span>"A stranger makes someone else liable" → refused</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">2:20</span><h3>The receipt</h3></div>
+      <p class="say">
+        "Every action that's allowed leaves a receipt anyone can look up. And we sign that receipt with
+        a new kind of signature — one designed to still hold up years from now, when today's
+        security is expected to be breakable."
+      </p>
+      <div class="do"><b>Show</b><span>The Post-quantum page. Press <b>Tamper</b> — the signature fails.</span></div>
+      <p class="say">
+        "That check just ran on this laptop, not on our server. Change one character and it fails.
+        You don't have to believe us."
+      </p>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">2:40</span><h3>Be honest, then stop</h3></div>
+      <p class="say">
+        "What it doesn't do: it doesn't hold your money. It approves and records — deliberately,
+        so a failed test can't lose anything. And it proves an action was allowed, not that the work
+        got done. That's the next piece."
+      </p>
+      <p class="say">
+        "Your agent's mistakes are already your problem. This puts a ceiling on them."
+      </p>
+      <div class="do"><b>Stop</b><span>Don't add anything. Take questions.</span></div>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>If someone asks a hard question</h2>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>They ask</th><th>You say</th></tr></thead>
+        <tbody>
+          <tr><td>"Why should the human be blamed? Find the hacker."</td>
+              <td>"You should — and nothing here stops you. But hackers often can't be found or can't pay, and the person who lost money needs an answer now. Also: if the bot gets hacked, it gets refused. There's nothing to be blamed for."</td></tr>
+          <tr><td>"Isn't this just a spending limit?"</td>
+              <td>"Yes — but one the software can't change, on a public system, with a receipt. Today the limit lives inside the software that's misbehaving."</td></tr>
+          <tr><td>"Is that real money?"</td>
+              <td>"No, and that's on purpose. It approves; it doesn't hold money. A failed test can't lose anything."</td></tr>
+          <tr><td>"Is this quantum computing?"</td>
+              <td>"No. It's ordinary maths designed to survive quantum computers when they arrive. No quantum machine is involved anywhere."</td></tr>
+          <tr><td>"Can you turn it off?"</td>
+              <td>"No. There's no admin button. We wrote it that way, and you can check."</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Words to avoid</h2>
+    <p class="lede">Each of these either confuses a non-technical listener or is something a specialist can prove wrong in under a minute.</p>
+    <ul class="dont" style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem">
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"10 MON"</b> — say "a limit of ten". It holds no money, so naming a currency invites the wrong question.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"proof of what the agent did"</b> — say "proof it was allowed". Different claim, and the honest one.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"quantum keys"</b> — say "post-quantum signatures". A cryptographer will flag the first one immediately.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"immutable audit trail"</b> — refusals aren't recorded, only approvals. Say "a receipt for everything that was allowed".</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Monad testnet · unaudited · the limit is a number, not a currency amount.<br>
+    Print this page to get the PDF. Not investment, trading or legal advice.
+  </footer>
+</div></div>
+
+<script>
+document.querySelectorAll('.tabs button[data-panel]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button[data-panel]').forEach(x => {
+      const on = x === b;
+      x.setAttribute('aria-pressed', on);
+      document.getElementById(x.dataset.panel).hidden = !on;
+    });
+  });
+});
+</script>
+</body>
+</html>
