@@ -3,7 +3,7 @@
    contract evaluating real chain state via eth_call. */
 
 export const RPC   = "https://testnet-rpc.monad.xyz";
-export const GATE  = "0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2";
+export const GATE  = "0x6e93CE34DB89Cf14C1846Ea65967f5506477F908";
 const AGENT = "0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030";
 const PRINCIPAL = "0xae06174FFd44850FAC43cf8F7D0ECB0848678071";
 const STRANGER  = "0x000000000000000000000000000000000000dEaD";
