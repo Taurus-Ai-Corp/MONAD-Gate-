@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/flow">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <style>
   .beat{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2rem}
   .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
@@ -34,6 +34,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap">
   <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
@@ -44,7 +45,7 @@
   <a class="link" href="/flow.html" aria-current="page">Run of show</a>
 </div></nav>
 
-<div class="wrap">
+<main id="main"><div class="wrap">
 
   <section style="padding-bottom:1rem">
     <p class="eyebrow">Run of show · 6 minutes</p>
@@ -59,9 +60,9 @@
     <h2>Verified live, right now</h2>
     <div class="stats" id="stats" style="margin-top:1rem">
       <div class="stat"><b id="s-chain">…</b><span>chain id</span></div>
-      <div class="stat"><b id="s-cap">…</b><span>policy cap</span></div>
-      <div class="stat"><b id="s-att">…</b><span>attestations</span></div>
-      <div class="stat live"><b id="s-src">…</b><span>source match</span></div>
+      <div class="stat"><b id="s-cap" data-loading>…</b><span>policy cap</span></div>
+      <div class="stat"><b id="s-att" data-loading>…</b><span>attestations</span></div>
+      <div class="stat live"><b id="s-src" data-loading>…</b><span>source match</span></div>
     </div>
     <p class="lede mono" style="font-size:.78rem;margin-top:.8rem" id="s-meta">reading chain…</p>
   </section>
@@ -228,14 +229,15 @@
     Source verified on Sourcify (full match). Explorer links use MonadScan.<br>
     Not investment, trading or legal advice.
   </footer>
-</div>
+</div></main>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=3";
+import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=4";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 
 gate.state().then(s => {
+  for (const id of ["s-cap","s-att"]) $(id).removeAttribute("data-loading");
   $("s-cap").textContent = s.maxSpend ?? "—";
   $("s-att").textContent = s.attestations ?? "—";
   $("s-meta").textContent = s.ok
@@ -249,9 +251,10 @@ fetch(`https://sourcify-api-monad.blockvision.org/check-all-by-addresses?address
   .then(r => r.json())
   .then(d => {
     const st = d?.[0]?.chainIds?.[0]?.status;
+    $("s-src").removeAttribute("data-loading");
     $("s-src").textContent = st === "perfect" ? "full" : (st || "—");
   })
-  .catch(() => { $("s-src").textContent = "—"; });
+  .catch(() => { $("s-src").removeAttribute("data-loading"); $("s-src").textContent = "—"; });
 </script>
 </body>
 </html>

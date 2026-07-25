@@ -15,9 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/demo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap">
   <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
@@ -28,7 +29,7 @@
   <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
-<div class="wrap">
+<main id="main"><div class="wrap">
   <section style="padding-bottom:1.5rem">
     <p class="eyebrow">Scenario · overnight treasury rebalance bot</p>
     <h1>Try to break it.</h1>
@@ -117,10 +118,10 @@
   <footer>
     Monad testnet · chain 10143 · unaudited · amounts are policy units, not MON.
   </footer>
-</div>
+</div></main>
 
 <script type="module">
-import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=3";
+import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=4";
 const out = document.getElementById("out");
 
 // Built node-by-node rather than via innerHTML: everything rendered here

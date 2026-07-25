@@ -15,9 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap">
   <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
@@ -28,7 +29,7 @@
   <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
-<div class="wrap">
+<main id="main"><div class="wrap">
 
   <section class="hero">
     <p class="eyebrow">Monad Blitz Toronto · 25 July 2026</p>
@@ -53,9 +54,9 @@
     <p class="lede">Read from Monad testnet when this page loaded. Nothing here is cached or hard-coded.</p>
     <div class="stats" id="stats" style="margin-top:1.2rem">
       <div class="stat"><b id="s-chain">…</b><span>chain id</span></div>
-      <div class="stat"><b id="s-cap">…</b><span>policy cap</span></div>
-      <div class="stat"><b id="s-active">…</b><span>policy state</span></div>
-      <div class="stat live"><b id="s-att">…</b><span>attestations</span></div>
+      <div class="stat"><b id="s-cap" data-loading>…</b><span>policy cap</span></div>
+      <div class="stat"><b id="s-active" data-loading>…</b><span>policy state</span></div>
+      <div class="stat live"><b id="s-att" data-loading>…</b><span>attestations</span></div>
     </div>
     <p class="lede mono" style="font-size:.8rem;margin-top:.8rem" id="s-meta">contract …</p>
   </section>
@@ -160,16 +161,18 @@
     Monad testnet · chain 10143 · unaudited · no value transferred.<br>
     Amounts are abstract policy units, not MON. Not investment, trading or legal advice.
   </footer>
-</div>
+</div></main>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=3";
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=4";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 $("s-meta").textContent = "contract " + GATE;
 gate.state().then(s => {
+  for (const id of ["s-cap","s-active","s-att"]) $(id).removeAttribute("data-loading");
   if (!s.ok) { $("s-cap").textContent = $("s-active").textContent = $("s-att").textContent = "—";
                $("s-meta").textContent = "RPC unreachable — contract " + GATE; return; }
+  for (const id of ["s-cap","s-active","s-att"]) $(id).removeAttribute("data-loading");
   $("s-cap").textContent = s.maxSpend;
   $("s-active").textContent = s.active ? "active" : "paused";
   $("s-att").textContent = s.attestations;

@@ -15,9 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/pqc">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap">
   <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
@@ -28,7 +29,7 @@
   <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
-<div class="wrap">
+<main id="main"><div class="wrap">
 
   <section style="padding-bottom:1rem">
     <p class="eyebrow">ML-DSA-65 · NIST FIPS 204</p>
@@ -135,11 +136,11 @@ console.log("verify:", ml_dsa65.verify(hex(a.publicKey), msg, hex(a.signature)))
     Burner signing key — proves integrity and key continuity, not legal identity.<br>
     Monad testnet · chain 10143 · unaudited · not investment, trading or legal advice.
   </footer>
-</div>
+</div></main>
 
 <script type="module">
 import { ml_dsa65 } from "/assets/mldsa.js?v=1";
-import { EXPLORER } from "/assets/app.js?v=3";
+import { EXPLORER } from "/assets/app.js?v=4";
 
 const $ = id => document.getElementById(id);
 const hex = h => Uint8Array.from(h.match(/../g).map(b => parseInt(b, 16)));
