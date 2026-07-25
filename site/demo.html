@@ -6,7 +6,7 @@
 <title>Live demo — MONAD | Gate</title>
 <meta name="description" content="Press a button and watch the deployed contract refuse. No wallet, no signing, no transaction.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
 
@@ -15,6 +15,7 @@
   <a class="link" href="/demo.html" aria-current="page">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
 <div class="wrap">
@@ -109,7 +110,7 @@
 </div>
 
 <script type="module">
-import { gate, ACTION_DRAIN_TREASURY } from "/assets/app.js";
+import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=2";
 const out = document.getElementById("out");
 
 // Built node-by-node rather than via innerHTML: everything rendered here
@@ -124,15 +125,43 @@ function line(kind, tag, txt) {
   return d;
 }
 function clear(){ out.innerHTML = ""; }
+
+// A "don't take our word for it" line. Hrefs are module constants, never
+// anything the RPC returned.
+function verifyLine(settled) {
+  const d = document.createElement("div");
+  d.className = "line info";
+  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "↗";
+  const txt = document.createElement("span"); txt.className = "txt";
+  const link = (href, label) => {
+    const a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = label;
+    return a;
+  };
+  txt.append("verify independently — ");
+  txt.append(link(`${EXPLORER}/address/${GATE}#readContract`, "read the contract yourself"));
+  txt.append(" · ");
+  txt.append(link(`${SOURCIFY}/files/any/${CHAIN_ID}/${GATE}`, "verified source"));
+  if (settled) {
+    txt.append(" · ");
+    txt.append(link(`${EXPLORER}/tx/${SETTLED_TX}`, "a real settled attestation"));
+  }
+  d.append(tag, txt);
+  out.appendChild(d); out.scrollTop = out.scrollHeight;
+}
+
 function render(res, label) {
   if (res.network) return line("denied", "✕", res.human);
   if (res.ok) {
     line("allowed", "ALLOWED", label);
     line("info", " ", "attestation id " + res.raw.slice(0, 26) + "…");
+    line("info", " ", "This was evaluated, not settled — no transaction was sent. A real settled one is linked below.");
+    verifyLine(true);
   } else {
     line("denied", "DENIED", label);
     line("info", " ", res.signature || res.name || "reverted");
     line("info", " ", res.human);
+    verifyLine(false);
   }
 }
 const BTNS = document.querySelectorAll("button.sc");

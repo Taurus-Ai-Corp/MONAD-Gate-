@@ -6,7 +6,7 @@
 <title>Proof — MONAD | Gate</title>
 <meta name="description" content="Every claim, its verification state, and the command that proves it.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
 
@@ -40,7 +40,9 @@
           <tr><td>Contract deployed and live</td><td><span class="chip c-ok">Verified</span></td>
               <td><code>eth_chainId</code> → 10143; runtime code present at the address</td></tr>
           <tr><td>Deployed bytecode matches the source commit</td><td><span class="chip c-ok">Verified</span></td>
-              <td>3983 / 3983 bytes, byte-identical to a local build — <em>on our machine; explorer verification still pending</em></td></tr>
+              <td>3983 / 3983 bytes, byte-identical to a local build</td></tr>
+          <tr><td>Source independently verified — you need not trust our build</td><td><span class="chip c-ok">Verified</span></td>
+              <td><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2" target="_blank" rel="noopener">Sourcify full match</a> · solc 0.8.24+commit.e11b9ed9, optimizer 200. Checked live on the <a href="/flow.html">run-of-show</a> page.</td></tr>
           <tr><td>Agent bound to a consenting principal</td><td><span class="chip c-ok">Verified</span></td>
               <td><code>agents(address)</code> — read live on this page's demo</td></tr>
           <tr><td>Policy active: cap, one allowed action</td><td><span class="chip c-ok">Verified</span></td>
@@ -114,7 +116,7 @@ cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
 </div>
 
 <script type="module">
-import { GATE, EXPLORER } from "/assets/app.js";
+import { GATE, EXPLORER } from "/assets/app.js?v=2";
 document.getElementById("explorer").href = `${EXPLORER}/address/${GATE}`;
 // No <video> element and no HEAD probe until a recording actually exists —
 // both were guaranteed 404s on a page whose whole point is verifiability.

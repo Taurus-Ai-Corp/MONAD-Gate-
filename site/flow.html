@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run of show — MONAD | Gate</title>
+<meta name="description" content="Every beat, what to say, what to show, and the exact on-chain artifact behind it — verified live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<style>
+  .beat{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2rem}
+  .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  .beat-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem}
+  .clock{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:.24em .55em;border-radius:2px;white-space:nowrap}
+  .who{font-family:var(--mono);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint)}
+  .beat h3{flex:1 1 14rem}
+  .say{font-family:var(--serif);font-size:1.06rem;line-height:1.55;border-left:2px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.8rem 0;color:var(--ink)}
+  .do{display:grid;gap:.4rem;margin:.9rem 0 0}
+  .do div{display:flex;gap:.7rem;align-items:baseline;font-size:.92rem;color:var(--ink-soft)}
+  .do b{font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);flex:none;width:5.2rem}
+  .artifact{margin-top:.9rem;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:.7rem .9rem;font-family:var(--mono);font-size:.76rem;overflow-x:auto}
+  .artifact a{word-break:break-all}
+  .artifact span.k{color:var(--ink-faint);display:inline-block;min-width:7.5rem}
+  .warn{border-left:2px solid var(--deny)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/flow.html" aria-current="page">Run of show</a>
+</div></nav>
+
+<div class="wrap">
+
+  <section style="padding-bottom:1rem">
+    <p class="eyebrow">Run of show · 6 minutes</p>
+    <h1>Every beat, what to say, and the artifact behind it.</h1>
+    <p class="lede">
+      Nothing on this page is a mock-up. Each beat names the exact transaction, hash or address it rests on,
+      and the strip below re-checks the chain and the source registry every time this page loads.
+    </p>
+  </section>
+
+  <section style="padding-top:1rem">
+    <h2>Verified live, right now</h2>
+    <div class="stats" id="stats" style="margin-top:1rem">
+      <div class="stat"><b id="s-chain">…</b><span>chain id</span></div>
+      <div class="stat"><b id="s-cap">…</b><span>policy cap</span></div>
+      <div class="stat"><b id="s-att">…</b><span>attestations</span></div>
+      <div class="stat live"><b id="s-src">…</b><span>source match</span></div>
+    </div>
+    <p class="lede mono" style="font-size:.78rem;margin-top:.8rem" id="s-meta">reading chain…</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>The artifact chain</h2>
+    <p class="lede">Four real transactions. Every one opens on MonadScan; none of them is ours to fake.</p>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Step</th><th>Block</th><th>Transaction</th></tr></thead>
+        <tbody>
+          <tr><td><b>Deploy</b><br><span class="evidence">1,199,511 gas</span></td><td class="mono">48036909</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee" target="_blank" rel="noopener">0xe8d13852…75ee</a></td></tr>
+          <tr><td><b>AgentRegistered</b><br><span class="evidence">principal signs the binding</span></td><td class="mono">48038290</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0xf8b86a234b8fa289e1fdde7a8c19419bc108a7d1c5b8a6f0247824484c30c8c0" target="_blank" rel="noopener">0xf8b86a23…c8c0</a></td></tr>
+          <tr><td><b>PolicySet</b><br><span class="evidence">cap 10 · TRANSFER_MOCK · active</span></td><td class="mono">48038298</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0x0698117d27bfacbe0d0a4a8dcf4c69259d2c6113ca3583292cc5e9da03831dbb" target="_blank" rel="noopener">0x0698117d…1dbb</a></td></tr>
+          <tr><td><b>ActionAttested</b><br><span class="evidence">the receipt · 124,348 gas</span></td><td class="mono">48038351</td>
+            <td class="mono"><a href="https://testnet.monadscan.com/tx/0x06366487826e9707a0b91d638c87733c0f68aad159d253484f8830fdf25df982" target="_blank" rel="noopener">0x06366487…f982</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="artifact" style="margin-top:1rem">
+      <div><span class="k">attestationId</span>0x6ef96971b12aa8b23858fb2be4b715ca98559856398a294bb5557d5a20fdb74a</div>
+      <div><span class="k">agent</span>0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030</div>
+      <div><span class="k">principal</span>0xae06174FFd44850FAC43cf8F7D0ECB0848678071</div>
+      <div><span class="k">actionId</span>0x51eb1c38…12cdc1 &nbsp;= keccak256("TRANSFER_MOCK")</div>
+      <div><span class="k">amount</span>5 &nbsp;(against a cap of 10)</div>
+      <div><span class="k">resultHash</span>0x4dc0a4d32e63d85fd7ba676c34229479c1ad2314c8fc933b06068378bb0393ad</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Beats</h2>
+    <p class="lede">Times are cumulative. If you are running long, cut beat 5 — never beat 3.</p>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">0:00</span><h3>Frame the problem</h3><span class="who">Tejas</span></div>
+      <p class="say">"Agents can already plan and call tools. The moment one needs to spend, it either freezes and waits for a human, or it runs with a human's hot wallet. Nobody's shipping the middle."</p>
+      <div class="do">
+        <div><b>Show</b><span>Nothing — say it to the room, not the screen.</span></div>
+        <div><b>Don't</b><span>Open with the product. The gap has to land first.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">0:30</span><h3>Identity — who acts, who is on the hook</h3><span class="who">Tejas</span></div>
+      <p class="say">"This is Atlas. It's a wallet, registered on Monad to a human principal — and the principal signed that binding themselves. You cannot name someone else as liable for your bot."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>monad-gate.vercel.app</code> — the live state strip</span></div>
+        <div><b>Point at</b><span>The principal address, read from chain on page load</span></div>
+        <div><b>If asked</b><span>"Registration reverts unless the principal is the caller."</span></div>
+      </div>
+      <div class="artifact"><span class="k">proof</span><a href="https://testnet.monadscan.com/tx/0xf8b86a234b8fa289e1fdde7a8c19419bc108a7d1c5b8a6f0247824484c30c8c0" target="_blank" rel="noopener">AgentRegistered · block 48038290</a></div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">1:00</span><h3>Policy — the ceiling</h3><span class="who">Tejas</span></div>
+      <p class="say">"The principal set the rules on-chain: one allowed action, a cap of ten. Units, not MON — this contract deliberately holds no money. It authorises; it doesn't custody."</p>
+      <div class="do">
+        <div><b>Show</b><span>The cap and action id on the state strip</span></div>
+        <div><b>Say exactly</b><span>"policy units" — never "10 MON". The contract transfers nothing.</span></div>
+      </div>
+      <div class="artifact"><span class="k">proof</span><a href="https://testnet.monadscan.com/tx/0x0698117d27bfacbe0d0a4a8dcf4c69259d2c6113ca3583292cc5e9da03831dbb" target="_blank" rel="noopener">PolicySet · block 48038298</a></div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">1:30</span><h3>Deny — the beat that wins the room</h3><span class="who">Tejas clicks · Effin narrates</span></div>
+      <p class="say">"Tonight the model glitches and asks for ten times its limit. Watch — I'm not signing anything, there's no wallet connected. The contract refuses."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/demo</code> → <b>"The bot glitches and asks for 10× its limit"</b></span></div>
+        <div><b>Expect</b><span class="mono">DENIED · SpendCapExceeded(100, 10)</span></div>
+        <div><b>Effin</b><span>"That refusal came from Monad, not from our front-end. Anyone here can reproduce it from their own phone."</span></div>
+        <div><b>Then</b><span>Click "Same bot, inside policy" → ALLOWED, attestation id appears</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">2:30</span><h3>The two nobody else demos</h3><span class="who">Tejas clicks</span></div>
+      <p class="say">"Now the interesting part. The bot gets compromised and tries to raise its own cap — refused. And a stranger tries to make our principal liable for their bot — refused. An agent can't widen its own authority, and liability has to be accepted, not assigned."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/demo</code> → "Compromised bot raises its own cap", then "A stranger makes someone else liable"</span></div>
+        <div><b>Expect</b><span class="mono">NotPrincipal</span> on both</div>
+        <div><b>Why it lands</b><span>Everyone demos a spend cap. Almost nobody demos privilege escalation and liability spoofing.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">3:30</span><h3>Prove — hand it to them</h3><span class="who">Effin</span></div>
+      <p class="say">"Here's a real attestation on the explorer. And the source is verified on Sourcify — a full match against the deployed bytecode. You're not trusting our build; you can compile it yourself."</p>
+      <div class="do">
+        <div><b>Show</b><span>MonadScan tx page, then <code>/proof</code></span></div>
+        <div><b>Say</b><span>"No owner. No admin function. No upgrade path. We cannot override a policy either."</span></div>
+      </div>
+      <div class="artifact">
+        <div><span class="k">receipt</span><a href="https://testnet.monadscan.com/tx/0x06366487826e9707a0b91d638c87733c0f68aad159d253484f8830fdf25df982" target="_blank" rel="noopener">ActionAttested · block 48038351</a></div>
+        <div><span class="k">contract</span><a href="https://testnet.monadscan.com/address/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2" target="_blank" rel="noopener">0x7feaAb7D…37C2</a></div>
+        <div><span class="k">source</span><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2" target="_blank" rel="noopener">Sourcify — full match</a></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">4:30</span><h3>The honest boundary</h3><span class="who">Effin</span></div>
+      <p class="say">"What this doesn't do: it moves no value, and the result hash is supplied by the agent — so it proves authorization, not that the work happened. No post-quantum signatures, no Hedera anchoring, no reputation. Those are specified, not built. I'd rather tell you than have you find it."</p>
+      <div class="do">
+        <div><b>Show</b><span><code>/proof</code> — the rows marked <span class="chip c-no">No</span></span></div>
+        <div><b>Why</b><span>The falsifiable claims are what make the verified ones credible.</span></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-head"><span class="clock">5:15</span><h3>Close</h3><span class="who">Tejas</span></div>
+      <p class="say">"Your agent's mistakes are already your problem. Register who acts and who's liable, set what it may do, and the chain refuses the rest. That's live on Monad testnet tonight."</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Keys and addresses</h2>
+    <p class="lede">All public. No private key appears here, on the site, or in the repo.</p>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Role</th><th>Address</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td><b>Contract</b></td><td class="mono">0x7feaAb7D…37C2</td><td>No owner, no admin, no upgrade path</td></tr>
+          <tr><td><b>Agent</b> "Atlas"</td><td class="mono">0xd00e55Da…2030</td><td>Signs <code>executeGated</code>. Bounded by policy.</td></tr>
+          <tr><td><b>Principal</b></td><td class="mono">0xae06174F…8071</td><td>Sole authority over policy. Deployed the contract.</td></tr>
+          <tr><td>Stranger (demo)</td><td class="mono">0x0000…dEaD</td><td>The burn address, used to show impersonation failing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>If something breaks</h2>
+    <div class="note warn" style="margin-top:1rem">
+      <b>The site won't load.</b> Run <code>./demo.sh</code> from the repo — same five scenarios, terminal only,
+      no wallet and no browser. It reads the same contract.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>The RPC is slow or down.</b> The page times out in 6 seconds and fails over to a second endpoint
+      automatically. If both are gone, say so and open the MonadScan links above — the transactions are already mined.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>A judge asks "is that a real transaction?"</b> The deny is an <code>eth_call</code> — a live evaluation
+      against the deployed contract, not a settlement. The four transactions in the artifact chain above are
+      real and mined. Say the difference plainly; don't blur it.
+    </div>
+    <div class="note warn" style="margin-top:.8rem">
+      <b>Never say.</b> "10 MON" · "proof of what the agent did" · "immutable audit trail" · "reputation" ·
+      "post-quantum". Each one is falsifiable in under a minute by anyone in that room.
+    </div>
+  </section>
+
+  <footer>
+    Monad testnet · chain 10143 · unaudited · amounts are policy units, not MON.<br>
+    Source verified on Sourcify (full match). Explorer links use MonadScan.<br>
+    Not investment, trading or legal advice.
+  </footer>
+</div>
+
+<script type="module">
+import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=2";
+const $ = id => document.getElementById(id);
+$("s-chain").textContent = CHAIN_ID;
+
+gate.state().then(s => {
+  $("s-cap").textContent = s.maxSpend ?? "—";
+  $("s-att").textContent = s.attestations ?? "—";
+  $("s-meta").textContent = s.ok
+    ? `contract ${GATE} · agent bound to ${s.principal ?? "—"} · policy ${s.active ? "active" : "paused"}`
+    : `contract ${GATE} · chain unreachable`;
+});
+
+// Ask Sourcify whether the deployed bytecode matches published source. This is a
+// third party we don't control answering the question — which is the point.
+fetch(`https://sourcify-api-monad.blockvision.org/check-all-by-addresses?addresses=${GATE}&chainIds=${CHAIN_ID}`)
+  .then(r => r.json())
+  .then(d => {
+    const st = d?.[0]?.chainIds?.[0]?.status;
+    $("s-src").textContent = st === "perfect" ? "full" : (st || "—");
+  })
+  .catch(() => { $("s-src").textContent = "—"; });
+</script>
+</body>
+</html>
