@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/flow">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <style>
   .beat{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2rem}
   .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
@@ -66,6 +66,14 @@
     </div>
     <p class="lede mono" style="font-size:.78rem;margin-top:.8rem" id="s-meta">reading chain…</p>
   </section>
+
+
+  <a class="pqc-strip" href="/pqc.html">
+    <span class="pqc-strip-tag">Post-quantum</span>
+    <span class="pqc-strip-body"><b>Every attestation is signed with ML-DSA-65 (NIST FIPS 204)</b> —
+      a long-lived published key, verified in your own browser, not on our server.</span>
+    <span class="pqc-strip-go">Verify it →</span>
+  </a>
 
   <hr class="rule">
 
@@ -232,7 +240,7 @@
 </div></main>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=4";
+import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=7";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 

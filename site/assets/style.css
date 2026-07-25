@@ -71,7 +71,7 @@ section{padding:3rem 0 3.4rem}
 .scenarios{display:grid;gap:.7rem;margin:1.3rem 0 0}
 @media(min-width:44rem){.scenarios{grid-template-columns:1fr 1fr}}
 button.sc{
-  display:block;width:100%;text-align:left;cursor:pointer;font:inherit;
+  display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
   background:var(--surface);border:1px solid var(--rule);
   border-radius:3px;padding:.8rem .95rem;
   transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1);
@@ -82,13 +82,13 @@ button.sc:active{transform:translateY(1px) scale(.995)}
 .cta:active{transform:translateY(1px)}
 button.sc[data-kind="deny"]:hover{border-color:var(--deny);background:color-mix(in srgb,var(--deny) 8%,var(--surface))}
 button.sc[data-kind="allow"]:hover{border-color:var(--allow);background:color-mix(in srgb,var(--allow) 8%,var(--surface))}
-button.sc strong{display:block;font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.15rem}
-button.sc em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
+button.sc strong{display:block;color:var(--ink);font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+button.sc em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
 button.sc:disabled{opacity:.5;cursor:wait}
 
 /* slider */
 .slider-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:1rem}
-.slider-row input[type=range]{flex:1 1 14rem;accent-color:var(--accent)}
+.slider-row input[type=range]{flex:1 1 14rem;accent-color:var(--accent);color:var(--ink)}
 .slider-row output{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.1rem;min-width:3.5rem}
 .verdict{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:.25em .6em;border-radius:2px}
 .verdict.allow{background:var(--allow-bg);color:var(--allow)}
@@ -188,3 +188,15 @@ body::after{
   nav a.link{font-size:.68rem;letter-spacing:.02em;min-height:2.75rem}
 }
 
+/* ---- the post-quantum strip: same object on every page it matters ---- */
+.pqc-strip{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;text-decoration:none;
+  background:var(--proof-bg);border:1px solid var(--proof-line);
+  border-radius:3px;padding:.85rem 1.05rem;margin:1.4rem 0;
+  transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1)}
+.pqc-strip:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--proof-bg))}
+.pqc-strip-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:700;color:var(--proof);background:var(--surface);padding:.28em .6em;border-radius:2px;flex:none}
+.pqc-strip-body{flex:1 1 20rem;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+.pqc-strip-body b{color:var(--ink);font-weight:600}
+.pqc-strip-go{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--proof);white-space:nowrap;flex:none}
