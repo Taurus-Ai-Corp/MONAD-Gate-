@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONAD | Gate — a permission layer for AI agents</title>
+<meta name="description" content="Register an agent and the human who's liable, set what it may do, and let the chain refuse the rest. Live on Monad testnet.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html">Proof</a>
+</div></nav>
+
+<div class="wrap">
+
+  <section>
+    <p class="eyebrow">Monad Blitz Toronto · 25 July 2026</p>
+    <h1>Your agent's mistakes are already your problem.<br>This puts a ceiling on them.</h1>
+    <p class="lede">
+      Hand an agent your wallet today and your exposure is unbounded and undocumented — it can spend
+      everything, and there is no record of what you did or didn't authorize.
+      MONAD&nbsp;|&nbsp;Gate records the exact limit you agreed to and refuses everything past it —
+      on Monad, not on our server. Live on testnet, with no owner and no admin key.
+    </p>
+    <p class="lede" style="margin-top:1rem">
+      When your agent gets prompt-injected and tries to drain the treasury, the contract refuses.
+      It never happened. <b>There is nothing for you to be liable for.</b>
+    </p>
+    <p style="margin-top:1.8rem"><a class="cta" href="/demo.html">Make the contract refuse something →</a></p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Live contract state</h2>
+    <p class="lede">Read from Monad testnet when this page loaded. Nothing here is cached or hard-coded.</p>
+    <div class="stats" id="stats" style="margin-top:1.2rem">
+      <div class="stat"><b id="s-chain">…</b><span>chain id</span></div>
+      <div class="stat"><b id="s-cap">…</b><span>policy cap</span></div>
+      <div class="stat"><b id="s-active">…</b><span>policy state</span></div>
+      <div class="stat live"><b id="s-att">…</b><span>attestations</span></div>
+    </div>
+    <p class="lede mono" style="font-size:.8rem;margin-top:.8rem" id="s-meta">contract …</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>The idea, in one paragraph</h2>
+    <p class="lede">
+      Agency law already governs this: a <b>principal</b> grants authority to an <b>agent</b>, is bound by acts
+      within that authority, and is <em>not</em> bound by acts outside it. The contract encodes exactly that.
+      Registration reverts unless the principal signs it themselves, so the limit is <b>agreed, not assigned</b>.
+      Inside the policy the gate attests; outside it, the gate reverts — and a revert binds nobody.
+    </p>
+    <div class="note" style="margin-top:1.4rem">
+      <b>“Why should the human be responsible — find the hacker.”</b> You should, and nothing here stops you.
+      But attribution often fails, attackers are usually judgment-proof, and the counterparty who lost money
+      needs a remedy now. So the guardrail and the limit are the same object: you cannot have <em>bounded</em>
+      exposure without a bound. This is that bound, made checkable by someone who doesn't trust you.
+    </div>
+    <div class="note" style="margin-top:.8rem;border-left-color:var(--ink-faint)">
+      <b>Not a legal conclusion.</b> How courts and regulators will treat AI-agent liability is unsettled.
+      On-chain consent is evidence a court would weigh, not a judgment, and nothing here binds an address
+      to a legal person.
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>What it does — and what it deliberately doesn't</h2>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Capability</th><th>Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Consented principal ↔ agent binding</td><td><span class="chip c-ok">Live</span></td><td>Registration reverts unless the principal signs</td></tr>
+          <tr><td>On-chain policy: cap, action, active flag</td><td><span class="chip c-ok">Live</span></td><td>Principal-only; the agent cannot widen it</td></tr>
+          <tr><td>Refusal enforced by the chain</td><td><span class="chip c-ok">Live</span></td><td>Four distinct denial paths, all reproducible below</td></tr>
+          <tr><td>Attestation on success</td><td><span class="chip c-ok">Live</span></td><td>Deterministic id, readable by anyone</td></tr>
+          <tr><td>Key recovery (rotate agent / transfer principal)</td><td><span class="chip c-ok">Live</span></td><td>Principal-authenticated</td></tr>
+          <tr><td>Moves value</td><td><span class="chip c-no">No</span></td><td>Amounts are policy units. A failed pilot cannot lose money.</td></tr>
+          <tr><td>Proves the work happened</td><td><span class="chip c-no">No</span></td><td>Proves authorization. The result hash is agent-declared.</td></tr>
+          <tr><td>Reputation / per-agent history</td><td><span class="chip c-no">No</span></td><td>Only a global counter exists today</td></tr>
+          <tr><td>Post-quantum signatures, Hedera anchoring</td><td><span class="chip c-un">Roadmap</span></td><td>Specified, not built. We don't claim it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Monad testnet · chain 10143 · unaudited · no value transferred.<br>
+    Amounts are abstract policy units, not MON. Not investment, trading or legal advice.
+  </footer>
+</div>
+
+<script type="module">
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js";
+const $ = id => document.getElementById(id);
+$("s-chain").textContent = CHAIN_ID;
+$("s-meta").textContent = "contract " + GATE;
+gate.state().then(s => {
+  if (!s.ok) { $("s-cap").textContent = $("s-active").textContent = $("s-att").textContent = "—";
+               $("s-meta").textContent = "RPC unreachable — contract " + GATE; return; }
+  $("s-cap").textContent = s.maxSpend;
+  $("s-active").textContent = s.active ? "active" : "paused";
+  $("s-att").textContent = s.attestations;
+  $("s-meta").textContent = `contract ${GATE} · agent bound to principal ${short(s.principal)}`;
+});
+</script>
+</body>
+</html>

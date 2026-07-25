@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof — MONAD | Gate</title>
+<meta name="description" content="Every claim, its verification state, and the command that proves it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html" aria-current="page">Proof</a>
+</div></nav>
+
+<div class="wrap">
+
+  <section style="padding-bottom:1rem">
+    <p class="eyebrow">Verification ledger</p>
+    <h1>Check it yourself.</h1>
+    <p class="lede">
+      Every row states what we claim, whether it's been verified, and the command or reading that settles it.
+      Rows marked <span class="chip c-no">No</span> are things this product deliberately does not do —
+      published first, because the claims you can falsify are what make the rest credible.
+    </p>
+    <p style="margin-top:1.4rem">
+      <a class="cta" id="explorer" href="#" target="_blank" rel="noopener">Open the contract on MonadScan →</a>
+    </p>
+  </section>
+
+  <section style="padding-top:1.5rem">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>State</th><th>How it was checked</th></tr></thead>
+        <tbody>
+          <tr><td>Contract deployed and live</td><td><span class="chip c-ok">Verified</span></td>
+              <td><code>eth_chainId</code> → 10143; runtime code present at the address</td></tr>
+          <tr><td>Deployed bytecode matches the source commit</td><td><span class="chip c-ok">Verified</span></td>
+              <td>3983 / 3983 bytes, byte-identical to a local build — <em>on our machine; explorer verification still pending</em></td></tr>
+          <tr><td>Agent bound to a consenting principal</td><td><span class="chip c-ok">Verified</span></td>
+              <td><code>agents(address)</code> — read live on this page's demo</td></tr>
+          <tr><td>Policy active: cap, one allowed action</td><td><span class="chip c-ok">Verified</span></td>
+              <td><code>policies(address)</code> → cap 10, TRANSFER_MOCK, active</td></tr>
+          <tr><td>Contract test suite</td><td><span class="chip c-ok">Verified</span></td>
+              <td><code>forge test</code> → 14 passed, 0 failed</td></tr>
+          <tr><td>No owner, no admin, no upgrade path</td><td><span class="chip c-ok">Verified</span></td>
+              <td>Absent from the source and the ABI. Nobody can override a policy — including us.</td></tr>
+          <tr><td>Four independent refusal paths</td><td><span class="chip c-ok">Verified</span></td>
+              <td>Reproducible live on the <a href="/demo.html">demo page</a> with no wallet</td></tr>
+          <tr><td>The UI's refusal comes from the chain</td><td><span class="chip c-un">Pending</span></td>
+              <td>Fix written and tested; unmerged at the time of writing. The terminal and this site call the contract directly.</td></tr>
+          <tr><td>Proves the agent's work actually happened</td><td><span class="chip c-no">No</span></td>
+              <td>The result hash is agent-declared. It proves authorization, not execution.</td></tr>
+          <tr><td>Per-agent reputation / history</td><td><span class="chip c-no">No</span></td>
+              <td>Only a global counter exists. It cannot attribute actions to one agent.</td></tr>
+          <tr><td>Moves value</td><td><span class="chip c-no">No</span></td>
+              <td>Amounts are abstract policy units. Deliberate: a failed pilot cannot lose money.</td></tr>
+          <tr><td>Post-quantum signatures · Hedera anchoring</td><td><span class="chip c-no">No</span></td>
+              <td>Specified in the roadmap, not implemented. Not claimed anywhere on this site.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Reproduce it from a terminal</h2>
+    <p class="lede">No wallet and no key required — a refusal changes no state, so it costs nothing to prove.</p>
+    <div class="console" style="margin-top:1rem">
+      <div class="console-body"><pre style="margin:0;white-space:pre-wrap"><code>GATE=0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2
+AGENT=0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030
+RPC=https://testnet-rpc.monad.xyz
+ACTION=$(cast keccak "TRANSFER_MOCK")
+
+# ask for 100 against a cap of 10 — the chain refuses
+cast call $GATE "executeGated(bytes32,uint256,bytes32)" \
+  $ACTION 100 $(cast keccak "demo") --from $AGENT --rpc-url $RPC
+# -> SpendCapExceeded(100, 10)
+
+# the agent tries to raise its own cap — the chain refuses
+cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
+  $AGENT 1000 $ACTION true --from $AGENT --rpc-url $RPC
+# -> NotPrincipal</code></pre></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Walkthrough</h2>
+    <p class="lede">Drop an <code>mp4</code> at <code>/assets/walkthrough.mp4</code> and a still at
+       <code>/assets/walkthrough.jpg</code> and this becomes the recorded run. Self-hosted on purpose —
+       third-party players are the first thing to break on venue wifi.</p>
+    <div class="frame" style="margin-top:1.2rem">
+      <div class="placeholder">
+        <div>no recording attached yet</div>
+        <div style="max-width:34ch;line-height:1.6">The live demo is the recording — it runs against the
+          deployed contract in real time, so there is nothing to pre-record.</div>
+        <div><a href="/demo.html">Run it instead →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Monad testnet · chain 10143 · unaudited · amounts are policy units, not MON.<br>
+    Explorer links use MonadScan; MonadVision sits behind a bot challenge and is unreliable for deep links.<br>
+    Not investment, trading or legal advice.
+  </footer>
+</div>
+
+<script type="module">
+import { GATE, EXPLORER } from "/assets/app.js";
+document.getElementById("explorer").href = `${EXPLORER}/address/${GATE}`;
+// No <video> element and no HEAD probe until a recording actually exists —
+// both were guaranteed 404s on a page whose whole point is verifiability.
+</script>
+</body>
+</html>
