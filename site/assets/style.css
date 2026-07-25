@@ -1,6 +1,6 @@
 :root{
   --paper:#F1F2F5; --surface:#FFFFFF; --ink:#15171D; --ink-soft:#565C69;
-  --ink-faint:#828997; --rule:#D5D8E0; --rule-soft:#E4E6EC;
+  --ink-faint:#666D7C; --rule:#D5D8E0; --rule-soft:#E4E6EC;
   --accent:#5641E0; --accent-soft:#E9E5FE;
   --allow:#2F6B4F; --allow-bg:#E4F0EA;
   --proof:#0E7490; --proof-bg:#DDF3F9; --proof-line:#7FCBDE;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --paper:#0E091C; --surface:#171232; --ink:#E9E6F5; --ink-soft:#9E98B8;
-    --ink-faint:#6E6890; --rule:#2A2350; --rule-soft:#1F1940;
+    --ink-faint:#8A84A8; --rule:#2A2350; --rule-soft:#1F1940;
     --accent:#6E54FF; --accent-soft:#221B47;
     --allow:#6FBF95; --allow-bg:#14271E;
     --proof:#85E6FF; --proof-bg:#0C2733; --proof-line:#1D5060;
@@ -34,7 +34,7 @@ nav{border-bottom:1px solid var(--rule);background:var(--surface);position:stick
 nav .wrap{display:flex;align-items:center;gap:1.4rem;height:3.4rem}
 nav .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;text-decoration:none;color:var(--ink);margin-right:auto}
 nav .brand .bar{color:var(--accent);font-weight:400;padding:0 .1em}
-nav a.link{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
+nav a.link{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
 nav a.link:hover,nav a.link[aria-current="page"]{color:var(--accent)}
 
 /* headings */
@@ -72,15 +72,16 @@ section{padding:3rem 0 3.4rem}
 @media(min-width:44rem){.scenarios{grid-template-columns:1fr 1fr}}
 button.sc{
   display:block;width:100%;text-align:left;cursor:pointer;font:inherit;
-  background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--rule);
-  border-radius:3px;padding:.8rem .95rem;transition:border-color .12s,transform .12s;
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:3px;padding:.8rem .95rem;
+  transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1);
 }
-button.sc:hover{border-left-color:var(--accent);transform:translateX(1px)}
+button.sc:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 button.sc:active{transform:translateY(1px) scale(.995)}
 .btn:active{transform:translateY(1px) scale(.99)}
 .cta:active{transform:translateY(1px)}
-button.sc[data-kind="deny"]:hover{border-left-color:var(--deny)}
-button.sc[data-kind="allow"]:hover{border-left-color:var(--allow)}
+button.sc[data-kind="deny"]:hover{border-color:var(--deny);background:color-mix(in srgb,var(--deny) 8%,var(--surface))}
+button.sc[data-kind="allow"]:hover{border-color:var(--allow);background:color-mix(in srgb,var(--allow) 8%,var(--surface))}
 button.sc strong{display:block;font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.15rem}
 button.sc em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
 button.sc:disabled{opacity:.5;cursor:wait}
@@ -106,9 +107,10 @@ code,.mono{font-family:var(--mono);font-size:.85em;font-variant-numeric:tabular-
 .c-un{background:var(--accent-soft);color:var(--accent)}
 
 /* cards / notes */
-.note{background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--accent);padding:.85rem 1rem;color:var(--ink-soft);font-size:.93rem}
+.note{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));border-radius:3px;padding:.85rem 1rem;color:var(--ink-soft);font-size:.93rem}
 .note b{color:var(--ink)}
-.cta{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:#fff;padding:.7em 1.2em;border-radius:3px}
+.cta{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:#fff;padding:.7em 1.2em;border-radius:3px;transition:background-color .18s cubic-bezier(.22,1,.36,1)}
+.cta:hover{background:color-mix(in srgb,var(--accent) 86%,#fff)}
 @media (prefers-color-scheme:dark){.cta{color:#0F1116}}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding:1.6rem 0 3rem;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);line-height:1.8}
 
@@ -130,7 +132,7 @@ body.deck{overflow:hidden}
 
 /* ---- cryptographic proof. Cyan appears nowhere else on the site. ---- */
 .c-proof{background:var(--proof-bg);color:var(--proof)}
-.pqc{background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--proof);border-radius:4px;padding:1.1rem 1.2rem}
+.pqc{background:var(--surface);border:1px solid var(--proof-line);border-radius:4px;padding:1.1rem 1.2rem}
 .pqc-row{display:flex;gap:.9rem;align-items:baseline;padding:.32rem 0;font-family:var(--mono);font-size:.82rem;border-bottom:1px solid var(--rule-soft)}
 .pqc-row:last-child{border-bottom:none}
 .pqc-row b{flex:none;width:8.5rem;color:var(--ink-faint);font-weight:600;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
@@ -140,8 +142,8 @@ body.deck{overflow:hidden}
 .pqc-verdict b{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--proof)}
 .pqc-verdict.bad b{color:var(--deny)}
 .pqc-verdict span{font-size:.9rem;color:var(--ink-soft)}
-.btn{font:inherit;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-left:2px solid var(--proof);border-radius:3px;padding:.6rem 1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
-.btn:hover{border-left-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;font:inherit;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--proof-line);border-radius:3px;padding:.6rem 1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;transition:border-color .18s cubic-bezier(.22,1,.36,1),background-color .18s cubic-bezier(.22,1,.36,1)}
+.btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 
@@ -150,9 +152,10 @@ body.deck{overflow:hidden}
 .hero::before{
   content:"";position:absolute;inset:-2rem -2rem 0 -2rem;z-index:-1;
   background:url("/assets/img/hero.jpg") center right/cover no-repeat;
-  opacity:.5;
-  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+  opacity:.42;
+  -webkit-mask-image:linear-gradient(to bottom,#000 34%,transparent 88%),linear-gradient(to right,transparent 34%,#000 74%);
+  mask-image:linear-gradient(to bottom,#000 34%,transparent 88%),linear-gradient(to right,transparent 34%,#000 74%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
 }
 @media (prefers-color-scheme:light){.hero::before{opacity:.14}}
 :root[data-theme="light"] .hero::before{opacity:.14}
@@ -176,3 +179,12 @@ body::after{
 .stat b[data-loading]{color:var(--ink-faint);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.stat b[data-loading]{animation:none}}
+
+/* ---- narrow viewports: five nav links did not fit at 375px and the last one
+   ("Run of show") was unreachable off the right edge. ---- */
+@media (max-width:34rem){
+  nav .wrap{gap:.55rem;height:auto;padding-top:.15rem;padding-bottom:.15rem;flex-wrap:wrap}
+  nav .brand{width:100%;margin-right:0;padding-top:.5rem}
+  nav a.link{font-size:.68rem;letter-spacing:.02em;min-height:2.75rem}
+}
+
