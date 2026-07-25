@@ -6,7 +6,16 @@
 <title>MONAD | Gate — a permission layer for AI agents</title>
 <meta name="description" content="Register an agent and the human who's liable, set what it may do, and let the chain refuse the rest. Live on Monad testnet.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="Your agent's mistakes are already your problem.">
+<meta property="og:description" content="A permission layer for AI agents on Monad. Register who acts and who's liable, set what it may do, and the chain refuses the rest.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://monad-gate.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 </head>
 <body>
 
@@ -15,12 +24,13 @@
   <a class="link" href="/demo.html">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/pqc.html">Post-quantum</a>
   <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
 <div class="wrap">
 
-  <section>
+  <section class="hero">
     <p class="eyebrow">Monad Blitz Toronto · 25 July 2026</p>
     <h1>Your agent's mistakes are already your problem.<br>This puts a ceiling on them.</h1>
     <p class="lede">
@@ -95,6 +105,57 @@
     </div>
   </section>
 
+
+  <hr class="rule">
+
+  <section>
+    <h2>What this framework is the first piece of</h2>
+    <p class="lede">
+      Register · policy · gate · attest is deliberately the smallest useful primitive. Two verticals are
+      planned on top of it. Both are <b>designs, not deployments</b> — the status column is the honest one,
+      and the wording below is lifted from our own vision docs, including what they refuse to claim.
+    </p>
+
+    <div class="scroll" style="margin-top:1.3rem">
+      <table>
+        <thead><tr><th>Vertical</th><th>What it adds</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>MONAD | Gate</b><br><span class="evidence">this</span></td>
+            <td>Consented principal↔agent binding, on-chain policy, refusal, attestation. PQC signature over the record.</td>
+            <td><span class="chip c-ok">Live on testnet</span></td>
+          </tr>
+          <tr>
+            <td><b>Monad-Pay</b> <span class="evidence">(x402-Q)</span><br><span class="evidence">agent pays for compute</span></td>
+            <td>An agent hits an HTTP&nbsp;402 challenge, pays for an inference step, and gets a receipt — under the same spend cap this gate already enforces. A router picks where the work runs under cost and latency constraints.</td>
+            <td><span class="chip c-un">Designed</span></td>
+          </tr>
+          <tr>
+            <td><b>Q-ALAs</b><br><span class="evidence">agent moves liquidity</span></td>
+            <td>Liquidity agents executing under hard policy with two records: the fast path on Monad, and an immutable audit path on Hedera HCS with the payload PQC-signed.</td>
+            <td><span class="chip c-un">Designed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:1.4rem">
+      <b>The same shape three times.</b> An agent wants to do something that costs someone money — spend,
+      pay for compute, move liquidity. In every case the questions are identical: who authorised it, what
+      was the limit, and what record survives contact with an auditor. This contract answers those for the
+      simplest case. The other two are the same answer applied to a bigger surface.
+    </div>
+
+    <div class="note" style="margin-top:.8rem;border-left-color:var(--ink-faint)">
+      <b>What those two documents refuse to claim</b> — quoted, not paraphrased.
+      x402-Q: <em>“Classical router first; quantum-approx as research”</em> — the routing optimiser is not
+      quantum, and the product stands without it.
+      Q-ALAs: <em>“Risk score v0 can be classical; QNN is a research track”</em> and
+      <em>“This is a control + audit architecture for agent liquidity”</em> — not quantum HFT, and not
+      production trading. Their own phase table puts today at <em>“MONAD | Gate only.”</em>
+    </div>
+  </section>
+
   <footer>
     Monad testnet · chain 10143 · unaudited · no value transferred.<br>
     Amounts are abstract policy units, not MON. Not investment, trading or legal advice.
@@ -102,7 +163,7 @@
 </div>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=2";
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=3";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 $("s-meta").textContent = "contract " + GATE;

@@ -6,7 +6,16 @@
 <title>Live demo — MONAD | Gate</title>
 <meta name="description" content="Press a button and watch the deployed contract refuse. No wallet, no signing, no transaction.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="Make the contract refuse something">
+<meta property="og:description" content="Six scenarios against the live contract. No wallet, no signing, nothing spent.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://monad-gate.vercel.app/demo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 </head>
 <body>
 
@@ -15,6 +24,7 @@
   <a class="link" href="/demo.html" aria-current="page">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/pqc.html">Post-quantum</a>
   <a class="link" href="/flow.html">Run of show</a>
 </div></nav>
 
@@ -110,7 +120,7 @@
 </div>
 
 <script type="module">
-import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=2";
+import { gate, ACTION_DRAIN_TREASURY, EXPLORER, GATE, CHAIN_ID, SOURCIFY, SETTLED_TX } from "/assets/app.js?v=3";
 const out = document.getElementById("out");
 
 // Built node-by-node rather than via innerHTML: everything rendered here

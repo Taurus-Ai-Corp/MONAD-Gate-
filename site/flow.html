@@ -6,7 +6,16 @@
 <title>Run of show — MONAD | Gate</title>
 <meta name="description" content="Every beat, what to say, what to show, and the exact on-chain artifact behind it — verified live.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="Run of show">
+<meta property="og:description" content="Every beat, what to say, and the exact on-chain artifact behind it.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://monad-gate.vercel.app/flow">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <style>
   .beat{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:2rem}
   .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
@@ -31,6 +40,7 @@
   <a class="link" href="/demo.html">Live demo</a>
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/pqc.html">Post-quantum</a>
   <a class="link" href="/flow.html" aria-current="page">Run of show</a>
 </div></nav>
 
@@ -221,7 +231,7 @@
 </div>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=2";
+import { gate, GATE, CHAIN_ID, EXPLORER } from "/assets/app.js?v=3";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 

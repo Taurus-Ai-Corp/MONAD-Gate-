@@ -3,6 +3,7 @@
   --ink-faint:#828997; --rule:#D5D8E0; --rule-soft:#E4E6EC;
   --accent:#5641E0; --accent-soft:#E9E5FE;
   --allow:#2F6B4F; --allow-bg:#E4F0EA;
+  --proof:#0E7490; --proof-bg:#DDF3F9; --proof-line:#7FCBDE;
   --deny:#8C2F2F;  --deny-bg:#F6E6E6; 
   --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -14,6 +15,7 @@
     --ink-faint:#6E6890; --rule:#2A2350; --rule-soft:#1F1940;
     --accent:#6E54FF; --accent-soft:#221B47;
     --allow:#6FBF95; --allow-bg:#14271E;
+    --proof:#85E6FF; --proof-bg:#0C2733; --proof-line:#1D5060;
     --deny:#E08585;  --deny-bg:#2B1616; 
   }
 }
@@ -121,3 +123,34 @@ body.deck{overflow:hidden}
 .deck-nav{position:fixed;bottom:1.1rem;right:1.3rem;display:flex;gap:.5rem;align-items:center;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:.4rem .7rem;z-index:20}
 .deck-nav a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- cryptographic proof. Cyan appears nowhere else on the site. ---- */
+.c-proof{background:var(--proof-bg);color:var(--proof)}
+.pqc{background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--proof);border-radius:4px;padding:1.1rem 1.2rem}
+.pqc-row{display:flex;gap:.9rem;align-items:baseline;padding:.32rem 0;font-family:var(--mono);font-size:.82rem;border-bottom:1px solid var(--rule-soft)}
+.pqc-row:last-child{border-bottom:none}
+.pqc-row b{flex:none;width:8.5rem;color:var(--ink-faint);font-weight:600;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}
+.pqc-row span{word-break:break-all;color:var(--ink)}
+.pqc-verdict{display:flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.8rem 1rem;border-radius:3px;background:var(--proof-bg);border:1px solid var(--proof-line)}
+.pqc-verdict.bad{background:var(--deny-bg);border-color:var(--deny-line,var(--deny))}
+.pqc-verdict b{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--proof)}
+.pqc-verdict.bad b{color:var(--deny)}
+.pqc-verdict span{font-size:.9rem;color:var(--ink-soft)}
+.btn{font:inherit;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-left:2px solid var(--proof);border-radius:3px;padding:.6rem 1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
+.btn:hover{border-left-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
+/* ---- hero: the generated plate sits behind the type, faded so contrast holds ---- */
+.hero{position:relative}
+.hero::before{
+  content:"";position:absolute;inset:-2rem -2rem 0 -2rem;z-index:-1;
+  background:url("/assets/img/hero.jpg") center right/cover no-repeat;
+  opacity:.5;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+}
+@media (prefers-color-scheme:light){.hero::before{opacity:.14}}
+:root[data-theme="light"] .hero::before{opacity:.14}
+.slides{background:url("/assets/img/deck-bg.jpg") center/cover fixed no-repeat}
+.slide{background:linear-gradient(to right,var(--paper) 0%,color-mix(in srgb,var(--paper) 88%,transparent) 62%,transparent 100%)}
