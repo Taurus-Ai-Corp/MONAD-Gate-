@@ -17,6 +17,11 @@ Agent requests `TRANSFER_MOCK` for 100 against cap 10.
 
 Show decoded `SpendCapExceeded(100, 10)` with raw revert available.
 
+> Accurate in **live mode only**. There the UI sends the transaction, the contract reverts,
+> and the caught revert is decoded and shown under an `ON-CHAIN REVERT` label. In demo mode
+> the card is labelled `LOCAL PREVIEW` and no transaction is sent — do not present that as
+> an on-chain denial.
+
 ### 35–60s — allow
 
 Retry at 5.

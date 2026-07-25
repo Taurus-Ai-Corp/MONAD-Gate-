@@ -25,6 +25,8 @@ import {
   EXPLORER,
   GATE_ADDRESS,
   gateContract,
+  gateErrorCode,
+  gateErrorMessage,
   resultHash,
   shortAddress,
 } from "./gate";
@@ -36,6 +38,10 @@ type Receipt = {
   time: string;
   hash?: string;
   reason?: string;
+  /** Decoded revert, e.g. "SpendCapExceeded(100, 10)". */
+  code?: string;
+  /** "chain" = the contract decided. "local" = demo-mode preview. Never conflate them. */
+  source?: "chain" | "local";
 };
 
 const DEMO_AGENT = "0xA6E17000000000000000000000000000000A6E17";
@@ -96,16 +102,25 @@ function App() {
     setReceipt(null);
     await new Promise((resolve) => window.setTimeout(resolve, 720));
 
-    if (!allowed) {
+    const isLive = Boolean(liveMode && wallet);
+    const now = () =>
+      new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+    // Demo mode (no wallet / no GATE_ADDRESS) keeps the instant local path — it is the
+    // offline fallback. In LIVE mode we deliberately do NOT short-circuit: the contract
+    // has to be the thing that refuses, otherwise the deny beat is only a claim.
+    if (!allowed && !isLive) {
       const denied: Receipt = {
         decision: "denied",
         amount,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        time: now(),
         reason: !registered
           ? "Agent is not registered"
           : !policyActive
             ? "Principal has paused this policy"
-            : `Requested ${amount} MON exceeds the ${maxSpend} MON policy cap`,
+            : `Requested size ${amount} exceeds the policy cap of ${maxSpend}`,
+        code: `SpendCapExceeded(${amount}, ${maxSpend})`,
+        source: "local",
       };
       setReceipt(denied);
       setHistory((items) => [denied, ...items].slice(0, 4));
@@ -115,7 +130,7 @@ function App() {
 
     try {
       let hash = `demo-${crypto.randomUUID().slice(0, 8)}`;
-      if (liveMode && wallet) {
+      if (isLive) {
         const connected = await connectWallet();
         const tx = await gateContract(connected.signer).executeGated(
           ACTION_ID,
@@ -129,12 +144,23 @@ function App() {
         decision: "allowed",
         amount,
         hash,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        time: now(),
+        source: isLive ? "chain" : "local",
       };
       setReceipt(passed);
       setHistory((items) => [passed, ...items].slice(0, 4));
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Transaction failed");
+      // The gate refused on-chain. This is the real Beat 3.
+      const denied: Receipt = {
+        decision: "denied",
+        amount,
+        time: now(),
+        reason: gateErrorMessage(error),
+        code: gateErrorCode(error) ?? undefined,
+        source: "chain",
+      };
+      setReceipt(denied);
+      setHistory((items) => [denied, ...items].slice(0, 4));
     } finally {
       setRunning(false);
     }
@@ -309,9 +335,12 @@ function App() {
                     <span className="decision-time">{receipt.time}</span>
                   </div>
                   <p>{receipt.reason}</p>
-                  <div className="reason-code"><span>POLICY_REVERT</span><code>SpendCapExceeded({amount}, {maxSpend})</code></div>
+                  <div className="reason-code">
+                    <span>{receipt.source === "chain" ? "ON-CHAIN REVERT" : "LOCAL PREVIEW"}</span>
+                    <code>{receipt.code ?? "reverted"}</code>
+                  </div>
                   <button className="fix-button" onClick={() => { setAmount(Math.max(1, Math.min(5, maxSpend))); setReceipt(null); }}>
-                    Set amount to 5 MON <ChevronRight size={15} />
+                    Set size to 5 <ChevronRight size={15} />
                   </button>
                 </>
               )}
