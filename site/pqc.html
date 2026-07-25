@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/pqc">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,8 +26,6 @@
   <a class="link" href="/deck.html">Deck</a>
   <a class="link" href="/proof.html">Proof</a>
   <a class="link" href="/pqc.html" aria-current="page">Post-quantum</a>
-  <a class="link" href="/flow.html">Run of show</a>
-  <a class="link" href="/script.html">Script</a>
 </div></nav>
 
 <main id="main"><div class="wrap">
@@ -89,7 +87,7 @@
           <tr><td>The signing key is long-lived, not per-run</td><td><span class="chip c-proof">Proven</span></td>
               <td>The public key is published here. An ephemeral key would prove integrity but attribute to nobody.</td></tr>
           <tr><td>The attestation it covers is real and on-chain</td><td><span class="chip c-ok">Verified</span></td>
-              <td>Block 48038351 — open the transaction and compare the fields.</td></tr>
+              <td>Block 48064719 — open the transaction and compare the fields. Source is verified on Sourcify (not on MonadScan, which is a separate registry).</td></tr>
           <tr><td>This key belongs to a specific legal entity</td><td><span class="chip c-no">No</span></td>
               <td><b>Burner key for the demo.</b> There is no PKI, no certificate, no identity binding. It proves message integrity and continuity of one key — not who holds it.</td></tr>
           <tr><td>The signature is anchored to Hedera HCS</td><td><span class="chip c-no">No</span></td>
@@ -141,7 +139,7 @@ console.log("verify:", ml_dsa65.verify(hex(a.publicKey), msg, hex(a.signature)))
 
 <script type="module">
 import { ml_dsa65 } from "/assets/mldsa.js?v=1";
-import { EXPLORER } from "/assets/app.js?v=8";
+import { EXPLORER } from "/assets/app.js?v=9";
 
 const $ = id => document.getElementById(id);
 const hex = h => Uint8Array.from(h.match(/../g).map(b => parseInt(b, 16)));

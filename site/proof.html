@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/proof">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,8 +60,8 @@
               <td><code>eth_chainId</code> → 10143; runtime code present at the address</td></tr>
           <tr><td>Deployed bytecode matches the source commit</td><td><span class="chip c-ok">Verified</span></td>
               <td>3983 / 3983 bytes, byte-identical to a local build</td></tr>
-          <tr><td>Source independently verified — you need not trust our build</td><td><span class="chip c-ok">Verified</span></td>
-              <td><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x6e93CE34DB89Cf14C1846Ea65967f5506477F908" target="_blank" rel="noopener">Sourcify full match</a> · solc 0.8.24+commit.e11b9ed9, optimizer 200. Checked live on the <a href="/flow.html">run-of-show</a> page.</td></tr>
+          <tr><td>Source independently verified on Sourcify</td><td><span class="chip c-ok">Verified</span></td>
+              <td><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x6e93CE34DB89Cf14C1846Ea65967f5506477F908" target="_blank" rel="noopener">Sourcify full match</a> · solc 0.8.24+commit.e11b9ed9, optimizer&nbsp;200. <b>Note:</b> MonadScan is a separate registry and has not imported it — it will show as unverified there. Sourcify is the one to check.</td></tr>
           <tr><td>Agent bound to a consenting principal</td><td><span class="chip c-ok">Verified</span></td>
               <td><code>agents(address)</code> — read live on this page's demo</td></tr>
           <tr><td>Policy active: cap, one allowed action</td><td><span class="chip c-ok">Verified</span></td>
@@ -137,7 +137,7 @@ cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
 </div></main>
 
 <script type="module">
-import { GATE, EXPLORER } from "/assets/app.js?v=8";
+import { GATE, EXPLORER } from "/assets/app.js?v=9";
 document.getElementById("explorer").href = `${EXPLORER}/address/${GATE}`;
 // No <video> element and no HEAD probe until a recording actually exists —
 // both were guaranteed 404s on a page whose whole point is verifiability.
