@@ -176,3 +176,15 @@ body::after{
 .stat b[data-loading]{color:var(--ink-faint);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.stat b[data-loading]{animation:none}}
+
+/* ---- the post-quantum strip: same object on every page it matters ---- */
+.pqc-strip{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;text-decoration:none;
+  background:var(--proof-bg);border:1px solid var(--proof-line);border-left:2px solid var(--proof);
+  border-radius:3px;padding:.85rem 1.05rem;margin:1.4rem 0;transition:border-color .12s,transform .12s}
+.pqc-strip:hover{border-left-color:var(--accent);transform:translateX(1px)}
+.pqc-strip-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:700;color:var(--proof);background:var(--surface);padding:.28em .6em;border-radius:2px;flex:none}
+.pqc-strip-body{flex:1 1 20rem;font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+.pqc-strip-body b{color:var(--ink);font-weight:600}
+.pqc-strip-go{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--proof);white-space:nowrap;flex:none}

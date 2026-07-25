@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3-minute script — MONAD | Gate</title>
+<meta name="description" content="A three-minute demo script in plain English, with everyday examples. Print to PDF.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MONAD | Gate">
+<meta property="og:title" content="The 3-minute script">
+<meta property="og:description" content="How to explain MONAD | Gate to anyone in three minutes.">
+<meta property="og:image" content="https://monad-gate.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=6">
+<style>
+  .beat{border-top:1px solid var(--rule);padding-top:1.2rem;margin-top:1.8rem;break-inside:avoid}
+  .beat:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  .head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .clock{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);padding:.24em .55em;border-radius:2px;white-space:nowrap}
+  .head h3{flex:1 1 12rem;font-size:1.1rem}
+  .say{font-family:var(--serif);font-size:1.12rem;line-height:1.6;border-left:2px solid var(--accent);
+    padding:.2rem 0 .2rem 1rem;margin:.7rem 0;color:var(--ink)}
+  .do{font-size:.9rem;color:var(--ink-soft);margin:.6rem 0 0;display:flex;gap:.7rem;align-items:baseline}
+  .do b{font-family:var(--mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-faint);flex:none;width:4.6rem}
+  .big-idea{background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--proof);
+    padding:1.2rem 1.3rem;margin:1.6rem 0}
+  .big-idea p{font-family:var(--serif);font-size:1.15rem;line-height:1.55;margin:0;color:var(--ink)}
+  @media print{
+    nav,footer,.noprint{display:none!important}
+    body{background:#fff;color:#111;font-size:11pt}
+    body::after{display:none}
+    .say{border-left-color:#666}
+    .beat{border-top-color:#ddd}
+    .big-idea{border-color:#ccc;border-left-color:#666;background:#fafafa}
+    a{color:#111;text-decoration:none}
+    .wrap{max-width:none;padding:0}
+    section{padding:0 0 1rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="noprint"><div class="wrap">
+  <a class="brand" href="/">MONAD<span class="bar">|</span>Gate</a>
+  <a class="link" href="/demo.html">Live demo</a>
+  <a class="link" href="/deck.html">Deck</a>
+  <a class="link" href="/proof.html">Proof</a>
+  <a class="link" href="/pqc.html">Post-quantum</a>
+  <a class="link" href="/script.html" aria-current="page">Script</a>
+</div></nav>
+
+<main id="main"><div class="wrap">
+
+  <section>
+    <p class="eyebrow">Three minutes · plain English</p>
+    <h1>How to explain this to anyone.</h1>
+    <p class="lede">
+      No jargon. One idea people already understand, then show the thing working.
+      Read the lines in the boxes more or less as written — they've been kept short on purpose.
+    </p>
+    <p class="noprint" style="margin-top:1.2rem">
+      <button class="btn" onclick="window.print()">Print / save as PDF</button>
+    </p>
+  </section>
+
+  <section style="padding-top:0">
+
+    <div class="big-idea">
+      <p><b>The whole idea in one sentence:</b> we gave an AI assistant a company card with a
+      spending limit — and the limit is enforced by the bank, not by the assistant.</p>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:00</span><h3>Start with something familiar</h3></div>
+      <p class="say">
+        "If you hire an assistant and give them a company card, you do two things. You set a limit,
+        and the bank enforces it. You don't have to trust them to stop — the card just stops working."
+      </p>
+      <div class="do"><b>Show</b><span>Nothing yet. Say it to the room.</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:20</span><h3>Now the problem</h3></div>
+      <p class="say">
+        "Companies are now handing that card to software. An AI agent that books things, pays for things,
+        moves money — running overnight, with nobody watching. But there's no limit on the card,
+        and there's no bank. If the software makes a mistake at 3am, nothing stops it."
+      </p>
+      <div class="do"><b>Examples</b><span>"A bot that rebalances a fund every hour. A bot that buys its own computing power. A bot that pays suppliers."</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">0:45</span><h3>What we built</h3></div>
+      <p class="say">
+        "We built the missing card limit. Before the software can do anything, it has to ask.
+        And the thing that answers isn't our app — it's a public network that we don't control
+        and can't override. Even we can't turn it off."
+      </p>
+      <div class="do"><b>Show</b><span>The site, front page</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">1:05</span><h3>Show it saying no — this is the important bit</h3></div>
+      <p class="say">
+        "Here's the bot. Its limit is ten. Watch — I'll have it ask for a hundred, like a bug would."
+      </p>
+      <div class="do"><b>Click</b><span>"The bot glitches and asks for 10× its limit"</span></div>
+      <p class="say">
+        "Refused. And notice I didn't sign in, I didn't connect a wallet, I didn't pay anything.
+        Anyone here can do this on their own phone right now."
+      </p>
+      <div class="do"><b>Then</b><span>Click "Same bot, inside policy" → it goes through</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">1:45</span><h3>The two nobody else shows</h3></div>
+      <p class="say">
+        "Now the interesting part. Say someone steals the bot's password. The first thing they'd try
+        is raising its own limit."
+      </p>
+      <div class="do"><b>Click</b><span>"Compromised bot raises its own cap" → refused</span></div>
+      <p class="say">
+        "It can't. Only the person who took responsibility can change the limit. And that person had to
+        agree — you can't put someone else's name down as responsible for your software."
+      </p>
+      <div class="do"><b>Click</b><span>"A stranger makes someone else liable" → refused</span></div>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">2:20</span><h3>The receipt</h3></div>
+      <p class="say">
+        "Every action that's allowed leaves a receipt anyone can look up. And we sign that receipt with
+        a new kind of signature — one designed to still hold up years from now, when today's
+        security is expected to be breakable."
+      </p>
+      <div class="do"><b>Show</b><span>The Post-quantum page. Press <b>Tamper</b> — the signature fails.</span></div>
+      <p class="say">
+        "That check just ran on this laptop, not on our server. Change one character and it fails.
+        You don't have to believe us."
+      </p>
+    </div>
+
+    <div class="beat">
+      <div class="head"><span class="clock">2:40</span><h3>Be honest, then stop</h3></div>
+      <p class="say">
+        "What it doesn't do: it doesn't hold your money. It approves and records — deliberately,
+        so a failed test can't lose anything. And it proves an action was allowed, not that the work
+        got done. That's the next piece."
+      </p>
+      <p class="say">
+        "Your agent's mistakes are already your problem. This puts a ceiling on them."
+      </p>
+      <div class="do"><b>Stop</b><span>Don't add anything. Take questions.</span></div>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>If someone asks a hard question</h2>
+    <div class="scroll" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>They ask</th><th>You say</th></tr></thead>
+        <tbody>
+          <tr><td>"Why should the human be blamed? Find the hacker."</td>
+              <td>"You should — and nothing here stops you. But hackers often can't be found or can't pay, and the person who lost money needs an answer now. Also: if the bot gets hacked, it gets refused. There's nothing to be blamed for."</td></tr>
+          <tr><td>"Isn't this just a spending limit?"</td>
+              <td>"Yes — but one the software can't change, on a public system, with a receipt. Today the limit lives inside the software that's misbehaving."</td></tr>
+          <tr><td>"Is that real money?"</td>
+              <td>"No, and that's on purpose. It approves; it doesn't hold money. A failed test can't lose anything."</td></tr>
+          <tr><td>"Is this quantum computing?"</td>
+              <td>"No. It's ordinary maths designed to survive quantum computers when they arrive. No quantum machine is involved anywhere."</td></tr>
+          <tr><td>"Can you turn it off?"</td>
+              <td>"No. There's no admin button. We wrote it that way, and you can check."</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Words to avoid</h2>
+    <p class="lede">Each of these either confuses a non-technical listener or is something a specialist can prove wrong in under a minute.</p>
+    <ul class="dont" style="list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem">
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"10 MON"</b> — say "a limit of ten". It holds no money, so naming a currency invites the wrong question.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"proof of what the agent did"</b> — say "proof it was allowed". Different claim, and the honest one.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"quantum keys"</b> — say "post-quantum signatures". A cryptographer will flag the first one immediately.</span></li>
+      <li style="display:flex;gap:.7rem;background:var(--surface);border:1px solid var(--rule-soft);border-left:2px solid var(--deny);padding:.6rem .8rem;font-size:.92rem">
+        <span style="color:var(--deny);font-family:var(--mono);font-weight:700">×</span>
+        <span><b>"immutable audit trail"</b> — refusals aren't recorded, only approvals. Say "a receipt for everything that was allowed".</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Monad testnet · unaudited · the limit is a number, not a currency amount.<br>
+    Print this page to get the PDF. Not investment, trading or legal advice.
+  </footer>
+</div></main>
+</body>
+</html>

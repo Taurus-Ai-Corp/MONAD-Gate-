@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
   <a class="link" href="/proof.html">Proof</a>
   <a class="link" href="/pqc.html">Post-quantum</a>
   <a class="link" href="/flow.html">Run of show</a>
+  <a class="link" href="/script.html">Script</a>
 </div></nav>
 
 <main id="main"><div class="wrap">
@@ -110,6 +111,14 @@
     </div>
   </section>
 
+
+
+  <a class="pqc-strip" href="/pqc.html">
+    <span class="pqc-strip-tag">Post-quantum</span>
+    <span class="pqc-strip-body"><b>Every attestation is signed with ML-DSA-65 (NIST FIPS 204)</b> —
+      a long-lived published key, verified in your own browser, not on our server.</span>
+    <span class="pqc-strip-go">Verify it →</span>
+  </a>
 
   <hr class="rule">
 
@@ -229,7 +238,7 @@
 </div></main>
 
 <script type="module">
-import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=6";
+import { gate, GATE, CHAIN_ID, short } from "/assets/app.js?v=7";
 const $ = id => document.getElementById(id);
 $("s-chain").textContent = CHAIN_ID;
 $("s-meta").textContent = "contract " + GATE;
