@@ -23,10 +23,16 @@
     "forge": "1.7.1-monad-v1.0.0",
     "commit": "a34d85f45ce47f207a61571ef5fde15c3e0f29f7",
     "abiSha256": "7f95d3424a74029ac989fab81439abedfc51ecc81aff4ee0d41d6aaa85bb91fa",
-    "sourceVerified": false,
+    "sourceVerified": true,
     "explorer": {
       "contract": "https://testnet.monadscan.com/address/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
       "deployTx": "https://testnet.monadscan.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee"
+    },
+    "sourceVerification": {
+      "provider": "sourcify",
+      "match": "full",
+      "api": "https://sourcify-api-monad.blockvision.org",
+      "files": "https://sourcify-api-monad.blockvision.org/files/any/10143/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2"
     }
   }
 }

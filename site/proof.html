@@ -40,7 +40,9 @@
           <tr><td>Contract deployed and live</td><td><span class="chip c-ok">Verified</span></td>
               <td><code>eth_chainId</code> → 10143; runtime code present at the address</td></tr>
           <tr><td>Deployed bytecode matches the source commit</td><td><span class="chip c-ok">Verified</span></td>
-              <td>3983 / 3983 bytes, byte-identical to a local build — <em>on our machine; explorer verification still pending</em></td></tr>
+              <td>3983 / 3983 bytes, byte-identical to a local build</td></tr>
+          <tr><td>Source independently verified — you need not trust our build</td><td><span class="chip c-ok">Verified</span></td>
+              <td><a href="https://sourcify-api-monad.blockvision.org/files/any/10143/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2" target="_blank" rel="noopener">Sourcify full match</a> · solc 0.8.24+commit.e11b9ed9, optimizer 200. Checked live on the <a href="/flow.html">run-of-show</a> page.</td></tr>
           <tr><td>Agent bound to a consenting principal</td><td><span class="chip c-ok">Verified</span></td>
               <td><code>agents(address)</code> — read live on this page's demo</td></tr>
           <tr><td>Policy active: cap, one allowed action</td><td><span class="chip c-ok">Verified</span></td>
