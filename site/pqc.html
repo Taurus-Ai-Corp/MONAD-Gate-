@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://monad-gate.vercel.app/pqc">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
   <a class="link" href="/proof.html">Proof</a>
   <a class="link" href="/pqc.html" aria-current="page">Post-quantum</a>
   <a class="link" href="/flow.html">Run of show</a>
+  <a class="link" href="/script.html">Script</a>
 </div></nav>
 
 <main id="main"><div class="wrap">
@@ -140,7 +141,7 @@ console.log("verify:", ml_dsa65.verify(hex(a.publicKey), msg, hex(a.signature)))
 
 <script type="module">
 import { ml_dsa65 } from "/assets/mldsa.js?v=1";
-import { EXPLORER } from "/assets/app.js?v=6";
+import { EXPLORER } from "/assets/app.js?v=7";
 
 const $ = id => document.getElementById(id);
 const hex = h => Uint8Array.from(h.match(/../g).map(b => parseInt(b, 16)));
