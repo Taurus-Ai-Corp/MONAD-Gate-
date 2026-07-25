@@ -10,7 +10,10 @@ GATE=${GATE_CONTRACT:-0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2}
 AGENT=0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030
 PRINCIPAL=0xae06174FFd44850FAC43cf8F7D0ECB0848678071
 STRANGER=0x000000000000000000000000000000000000dEaD
-ACTION=$(cast keccak "TRANSFER_MOCK")
+# keccak256("TRANSFER_MOCK") — a literal so the script needs no subprocess and
+# no network before it can even print the scenario. Verify with:
+#   cast keccak "TRANSFER_MOCK"
+ACTION=0x51eb1c386950e1c31f854f7cb2a140bf1b0ce3b0ad0d1f1f8ae197e77912cdc1
 
 B=$'\033[1m'; D=$'\033[2m'; R=$'\033[31m'; G=$'\033[32m'; Y=$'\033[33m'; C=$'\033[36m'; N=$'\033[0m'
 
@@ -21,8 +24,7 @@ pause(){ [ "${NOPAUSE:-}" = "1" ] || read -r -p "$(printf "${D}  ↵${N} ")" _; 
 # Map a custom-error selector to human text.
 explain(){
   case "$1" in
-    605cd727) printf "SpendCapExceeded(%d, %d)" "0x${2:0:64}" "0x${2:64:64}" 2>/dev/null \
-                || echo "SpendCapExceeded — over the policy cap" ;;
+    605cd727) printf 'SpendCapExceeded(%d, %d)\n' "0x${2:0:64}" "0x${2:64:64}" ;;
     789a70b0) echo "NotPrincipal — only the principal may do that" ;;
     7a9204f4) echo "PolicyInactive — the principal paused this agent" ;;
     829e3733) echo "ActionNotAllowed — action is not on the allowlist" ;;
@@ -105,7 +107,7 @@ pause
 
 say "8 · Proof — what passed is on the public record"
 printf "  attestations so far  %s\n" "$(cast call "$GATE" "attestationNonce()(uint256)" --rpc-url "$RPC")"
-printf "  ${C}https://testnet.monadvision.com/address/%s${N}\n" "$GATE"
+printf "  ${C}https://testnet.monadscan.com/address/%s${N}\n" "$GATE"
 sub "  A third party reads this without trusting our laptop."
 sub "  The contract has no owner, no admin, and no upgrade path — including for us."
 

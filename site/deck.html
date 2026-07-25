@@ -83,7 +83,7 @@ const pos = document.getElementById("pos");
 let i = 0;
 function go(n){
   i = Math.max(0, Math.min(slides.length - 1, n));
-  slides[i].scrollIntoView({behavior:"smooth"});
+  slides[i].scrollIntoView();  // CSS owns scroll-behavior, incl. prefers-reduced-motion
   pos.textContent = `${i+1} / ${slides.length}`;
 }
 addEventListener("keydown", e => {
@@ -92,13 +92,16 @@ addEventListener("keydown", e => {
   if (e.key === "Home") go(0);
   if (e.key === "End")  go(slides.length-1);
 });
-// keep the counter honest when scrolled/swiped by hand
-new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) { i = slides.indexOf(en.target); pos.textContent = `${i+1} / ${slides.length}`; }
-}), {threshold:.6}).observe ? slides.forEach(s =>
-  new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { i = slides.indexOf(en.target); pos.textContent = `${i+1} / ${slides.length}`; }
-  }), {threshold:.6}).observe(s)) : null;
+// Keep the counter honest when scrolled or swiped by hand.
+// One observer watching every slide — not one observer per slide.
+const spy = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    i = slides.indexOf(entry.target);
+    pos.textContent = `${i + 1} / ${slides.length}`;
+  }
+}, { threshold: 0.6 });
+slides.forEach(s => spy.observe(s));
 </script>
 </body>
 </html>

@@ -71,7 +71,7 @@
       <button class="sc" style="width:auto;flex:none;padding:.55rem .9rem" id="runamt"><strong style="margin:0">Ask the chain →</strong></button>
     </div>
     <p class="lede" style="font-size:.88rem;margin-top:.7rem">
-      The cap is <b>10</b>. Anything at or below passes; anything above is refused. The prediction is our
+      The cap is <b data-cap>10</b>. Anything at or below passes; anything above is refused. The prediction is our
       JavaScript guessing — the verdict in the console is the contract deciding.
     </p>
   </section>
@@ -109,15 +109,17 @@
 </div>
 
 <script type="module">
-import { gate, ACTION_TRANSFER_MOCK, EXPLORER } from "/assets/app.js";
+import { gate, ACTION_DRAIN_TREASURY } from "/assets/app.js";
 const out = document.getElementById("out");
-const DRAIN = "4472e2d80f0cbfe1f4d05a4dcd0f0f5da7cbb6f18a1d5c5e2b3f9f37a4b0e6c1"; // keccak("DRAIN_TREASURY") prefix-safe placeholder
 
+// Built node-by-node rather than via innerHTML: everything rendered here
+// originates from a third-party RPC, so no interpolation reaches the parser.
 function line(kind, tag, txt) {
   const d = document.createElement("div");
   d.className = "line " + kind;
-  d.innerHTML = `<span class="tag">${tag}</span><span class="txt"></span>`;
-  d.querySelector(".txt").textContent = txt;
+  const t = document.createElement("span"); t.className = "tag"; t.textContent = tag;
+  const x = document.createElement("span"); x.className = "txt"; x.textContent = txt;
+  d.append(t, x);
   out.appendChild(d); out.scrollTop = out.scrollHeight;
   return d;
 }
@@ -133,12 +135,13 @@ function render(res, label) {
     line("info", " ", res.human);
   }
 }
+const BTNS = document.querySelectorAll("button.sc");
 async function run(fn, label) {
-  document.querySelectorAll("button.sc").forEach(b => b.disabled = true);
+  BTNS.forEach(b => b.disabled = true);
   line("run", "→", label);
   try { render(await fn(), label); }
   catch (e) { line("denied", "✕", "Call failed: " + (e?.message || e)); }
-  document.querySelectorAll("button.sc").forEach(b => b.disabled = false);
+  BTNS.forEach(b => b.disabled = false);
 }
 
 const ACTIONS = {
@@ -146,7 +149,7 @@ const ACTIONS = {
   under:       () => run(() => gate.request(5),   "agent requests size 5 against a cap of 10"),
   escalate:    () => run(() => gate.selfEscalate(1000), "agent calls setPolicy on itself, cap 1000"),
   impersonate: () => run(() => gate.impersonate(), "stranger registers a bot naming another principal"),
-  wrongaction: () => run(() => gate.request(5, DRAIN), "agent calls an action outside its allowlist"),
+  wrongaction: () => run(() => gate.request(5, ACTION_DRAIN_TREASURY), "agent calls an action outside its allowlist"),
   boundary:    async () => {
     clear();
     for (const n of [9, 10, 11]) await run(() => gate.request(n), `agent requests size ${n}`);
@@ -157,9 +160,19 @@ document.querySelectorAll("button.sc[data-act]").forEach(b =>
   b.addEventListener("click", () => { if (b.dataset.act !== "boundary") clear(); ACTIONS[b.dataset.act](); }));
 
 const amt = document.getElementById("amt"), amtv = document.getElementById("amtv"), pred = document.getElementById("pred");
+// The cap is read from the contract, not assumed. If the principal changes the
+// policy mid-rehearsal, the predictor follows instead of silently disagreeing.
+let CAP = 10;
+const capEls = [...document.querySelectorAll("[data-cap]")];
+gate.state().then(st => {
+  if (!st.ok || st.maxSpend === undefined) return;
+  CAP = Number(st.maxSpend);
+  capEls.forEach(e => { e.textContent = CAP; });
+  sync();
+});
 function sync() {
   amtv.textContent = amt.value;
-  const ok = Number(amt.value) <= 10;
+  const ok = Number(amt.value) <= CAP;
   pred.textContent = ok ? "predicted allow" : "predicted deny";
   pred.className = "verdict " + (ok ? "allow" : "deny");
 }

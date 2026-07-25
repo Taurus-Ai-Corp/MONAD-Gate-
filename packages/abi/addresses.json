@@ -2,7 +2,7 @@
   "chainId": 10143,
   "rpcUrl": "https://testnet-rpc.monad.xyz",
   "gate": "0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
-  "explorerBase": "https://testnet.monadvision.com",
+  "explorerBase": "https://testnet.monadscan.com",
   "actionIdTransferMock": "0x51eb1c386950e1c31f854f7cb2a140bf1b0ce3b0ad0d1f1f8ae197e77912cdc1",
   "deployerPrincipal": "0xae06174FFd44850FAC43cf8F7D0ECB0848678071",
   "agent": "0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030",
@@ -25,8 +25,8 @@
     "abiSha256": "7f95d3424a74029ac989fab81439abedfc51ecc81aff4ee0d41d6aaa85bb91fa",
     "sourceVerified": false,
     "explorer": {
-      "contract": "https://testnet.monadvision.com/address/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
-      "deployTx": "https://testnet.monadvision.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee"
+      "contract": "https://testnet.monadscan.com/address/0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2",
+      "deployTx": "https://testnet.monadscan.com/tx/0xe8d138528b0620917745415599d10ac544298c4269e93e7c8b2b0d65406875ee"
     }
   }
 }

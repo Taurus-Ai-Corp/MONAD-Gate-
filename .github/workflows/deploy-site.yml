@@ -5,9 +5,10 @@ name: Deploy demo site
 # CLI instead, which works on any plan.
 #
 # Required repository secrets:
-#   VERCEL_TOKEN       — https://vercel.com/account/tokens
-#   VERCEL_ORG_ID      — team_ljtVg59YsYUDbIdetyyOVg05
-#   VERCEL_PROJECT_ID  — prj_N3EMCsRebSodPqr4dQYPTBfgRz8R
+#   VERCEL_TOKEN       — https://vercel.com/account/tokens (scope it to this
+#                        project, not the whole team — see below)
+#   VERCEL_ORG_ID      — see repo secrets
+#   VERCEL_PROJECT_ID  — see repo secrets
 
 on:
   push:
@@ -30,6 +31,8 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # The alias a judge actually types. One place, used by the check below.
+      SITE_URL: https://monad-gate.vercel.app
     steps:
       - uses: actions/checkout@v4
 
@@ -38,19 +41,22 @@ jobs:
           node-version: 20
 
       - name: Install Vercel CLI
-        run: npm i -g vercel@latest
+        run: npm i -g vercel@50.35.0   # pinned: @latest runs unreviewed code beside a deploy token
 
       # Static site, no build step — a missing or malformed page should fail
       # here rather than on a projector.
       - name: Smoke-check the site before shipping it
         run: |
           cd site
-          for f in index.html demo.html deck.html proof.html assets/app.js assets/style.css vercel.json; do
+          shopt -s nullglob
+          pages=(*.html)
+          [ ${#pages[@]} -gt 0 ] || { echo "::error::no pages in site/"; exit 1; }
+          for f in "${pages[@]}" assets/app.js assets/style.css vercel.json; do
             test -s "$f" || { echo "::error::missing or empty: $f"; exit 1; }
           done
-          node --input-type=module -e "await import('./assets/app.js')" 2>/dev/null \
-            || node -e "import('./assets/app.js').then(()=>0).catch(e=>{console.error(e.message);process.exit(1)})"
-          echo "site/ looks intact"
+          # No 2>/dev/null: if this fails, the syntax error is the thing we need to see.
+          node --input-type=module -e "await import('./assets/app.js')"
+          echo "site/ intact — ${#pages[@]} pages"
 
       - name: Deploy preview
         if: github.event_name == 'pull_request'
@@ -59,8 +65,8 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           cd site
-          url=$(vercel deploy --yes --token "$VERCEL_TOKEN")
-          echo "url=$url" >> "$GITHUB_OUTPUT"
+          url=$(vercel deploy --yes --token "$VERCEL_TOKEN" | tail -n1)
+          printf 'url=%s\n' "${url//[$'\n\r']/}" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Comment the preview URL on the PR
@@ -90,8 +96,13 @@ jobs:
       - name: Verify production is publicly reachable
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          for p in "" /demo /deck /proof; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://monad-gate.vercel.app$p")
-            echo "$code  https://monad-gate.vercel.app$p"
-            [ "$code" = "200" ] || { echo "::error::$p returned $code (SSO protection re-enabled?)"; exit 1; }
+          shopt -s nullglob
+          fail=0
+          for f in site/*.html; do
+            name=$(basename "$f" .html)
+            [ "$name" = "index" ] && path="" || path="/$name"
+            code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$path")
+            echo "$code  $SITE_URL$path"
+            [ "$code" = "200" ] || { echo "::error::$path returned $code (SSO protection re-enabled?)"; fail=1; }
           done
+          exit $fail

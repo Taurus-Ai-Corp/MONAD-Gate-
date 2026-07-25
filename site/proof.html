@@ -97,10 +97,7 @@ cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
        <code>/assets/walkthrough.jpg</code> and this becomes the recorded run. Self-hosted on purpose —
        third-party players are the first thing to break on venue wifi.</p>
     <div class="frame" style="margin-top:1.2rem">
-      <video id="vid" controls muted playsinline preload="none" poster="/assets/walkthrough.jpg">
-        <source src="/assets/walkthrough.mp4" type="video/mp4">
-      </video>
-      <div class="placeholder" id="vph">
+      <div class="placeholder">
         <div>no recording attached yet</div>
         <div style="max-width:34ch;line-height:1.6">The live demo is the recording — it runs against the
           deployed contract in real time, so there is nothing to pre-record.</div>
@@ -119,10 +116,8 @@ cast call $GATE "setPolicy(address,uint256,bytes32,bool)" \
 <script type="module">
 import { GATE, EXPLORER } from "/assets/app.js";
 document.getElementById("explorer").href = `${EXPLORER}/address/${GATE}`;
-// Hide the placeholder only if a real video file is actually present.
-fetch("/assets/walkthrough.mp4", { method: "HEAD" })
-  .then(r => { if (r.ok) document.getElementById("vph").style.display = "none"; })
-  .catch(() => {});
+// No <video> element and no HEAD probe until a recording actually exists —
+// both were guaranteed 404s on a page whose whole point is verifiability.
 </script>
 </body>
 </html>

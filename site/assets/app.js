@@ -4,10 +4,12 @@
 
 export const RPC   = "https://testnet-rpc.monad.xyz";
 export const GATE  = "0x7feaAb7D9634E6F614e28a42E800E6a7237d37C2";
-export const AGENT = "0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030";
-export const PRINCIPAL = "0xae06174FFd44850FAC43cf8F7D0ECB0848678071";
-export const STRANGER  = "0x000000000000000000000000000000000000dEaD";
-export const ACTION_TRANSFER_MOCK = "51eb1c386950e1c31f854f7cb2a140bf1b0ce3b0ad0d1f1f8ae197e77912cdc1";
+const AGENT = "0xd00e55Da854b53F02Ff0fe8DD6a35f68a14E2030";
+const PRINCIPAL = "0xae06174FFd44850FAC43cf8F7D0ECB0848678071";
+const STRANGER  = "0x000000000000000000000000000000000000dEaD";
+// Real keccak256 digests. Verify either with: cast keccak "TRANSFER_MOCK"
+export const ACTION_TRANSFER_MOCK  = "51eb1c386950e1c31f854f7cb2a140bf1b0ce3b0ad0d1f1f8ae197e77912cdc1";
+export const ACTION_DRAIN_TREASURY = "a38713831a0865628331f88fa7be780ac367bb9945d0c49d3793d354fdc12d21";
 // MonadScan (Etherscan-built) is used rather than MonadVision: the latter sits
 // behind a Cloudflare challenge and 403s non-browser clients.
 export const EXPLORER = "https://testnet.monadscan.com";
@@ -44,26 +46,64 @@ const ERRORS = {
     human: () => "Denied — zero address is not allowed" },
 };
 
-/* ---------- encoding helpers (fixed-size types only) ---------- */
+/* ---------- encoding helpers (fixed-size types only) ----------
+   ABI returns and revert payloads are sequences of 32-byte words. Read them by
+   index rather than by character offset so the mapping to tuple slots is obvious. */
 const strip = h => (h || "").replace(/^0x/, "");
-export const pad32 = h => strip(h).padStart(64, "0");
-export const addr32 = a => pad32(strip(a).toLowerCase());
-export const num32 = n => pad32(BigInt(n).toString(16));
-export const bool32 = b => pad32(b ? "1" : "0");
-export function randomBytes32() {
+const word = (hex, n) => strip(hex).slice(n * 64, n * 64 + 64);
+const pad32 = h => strip(h).padStart(64, "0");
+const addr32 = a => pad32(strip(a).toLowerCase());
+const num32 = n => pad32(BigInt(n).toString(16));
+const bool32 = b => pad32(b ? "1" : "0");
+function randomBytes32() {
   const b = new Uint8Array(32);
   crypto.getRandomValues(b);
   return [...b].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
-/* ---------- JSON-RPC ---------- */
+/* ---------- JSON-RPC ----------
+   Two things matter here and both are about a live demo on conference wifi:
+   a request must never hang forever behind a spinner, and one flaky endpoint
+   must not end the demo. So: hard timeout, then fall back to a second RPC. */
+const TIMEOUT_MS = 6000;
+
+// Which endpoint we're currently using. Sticky on purpose: once the primary has
+// failed, every later call goes straight to the backup. Without this, six button
+// presses on a dead primary would each pay the full timeout — ~36s of silence in
+// front of an audience — instead of paying it once.
+let active = RPC;
+let nextId = 1;
+
+async function post(url, body) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function rpc(method, params) {
-  const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method, params }),
-  });
-  return res.json();
+  const body = { jsonrpc: "2.0", id: nextId++, method, params };
+  try {
+    return await post(active, body);
+  } catch (primaryError) {
+    const backup = active === RPC ? RPC_FALLBACK : RPC;
+    try {
+      const out = await post(backup, body);
+      active = backup;          // it answered — stay here for the rest of the session
+      return out;
+    } catch {
+      throw primaryError;
+    }
+  }
 }
 
 /**
@@ -72,28 +112,38 @@ async function rpc(method, params) {
  *   { ok:false, error, name, human, raw }   on a decoded contract revert
  *   { ok:false, network:true, human }       if the RPC itself failed
  */
-export async function ethCall(from, data) {
+async function ethCall(from, data) {
   let j;
   try {
     j = await rpc("eth_call", [{ from, to: GATE, data }, "latest"]);
   } catch (e) {
-    return { ok: false, network: true, human: "Network unreachable — the RPC did not answer." };
+    const timedOut = e?.name === "AbortError";
+    return {
+      ok: false, network: true,
+      human: timedOut
+        ? `No answer from either RPC within ${TIMEOUT_MS / 1000}s — the network, not the contract.`
+        : "Both RPC endpoints are unreachable — the network, not the contract.",
+    };
   }
   if (j.result !== undefined) return { ok: true, raw: j.result };
 
-  const revert = j.error?.data?.data || j.error?.data || "";
-  const hex = typeof revert === "string" ? strip(revert) : "";
+  // A raw JSON-RPC node returns error.data as a hex string. Some providers nest
+  // it one level deeper; normalise both to a string here so `raw` is never an object.
+  const d = j.error?.data;
+  const revert = typeof d === "string" ? d : (d?.data ?? "");
+  const hex = strip(revert);
   const sel = hex.slice(0, 8).toLowerCase();
   const spec = ERRORS[sel];
   if (!spec) {
     return { ok: false, human: j.error?.message || "Reverted", name: "reverted", raw: revert };
   }
-  const words = [];
-  for (let i = 8; i + 64 <= hex.length; i += 64) words.push(hex.slice(i, i + 64));
-  const vals = spec.args.map((t, i) =>
-    t === "uint256" ? BigInt("0x" + (words[i] || "0")).toString()
-    : t === "address" ? "0x" + (words[i] || "").slice(24)
-    : "0x" + (words[i] || ""));
+  const args = hex.slice(8);
+  const vals = spec.args.map((t, i) => {
+    const w = word(args, i);
+    return t === "uint256" ? BigInt("0x" + (w || "0")).toString()
+         : t === "address" ? "0x" + w.slice(24)
+         : "0x" + w;
+  });
   return {
     ok: false, name: spec.name, args: vals, raw: revert,
     human: spec.human(vals),
@@ -124,16 +174,24 @@ export const gate = {
       ethCall(AGENT, SEL.agents + addr32(AGENT)),
       ethCall(AGENT, SEL.policies + addr32(AGENT)),
     ]);
-    const out = { ok: nonce.ok && ag.ok && pol.ok };
+    // Partial success beats three em-dashes: fill in whatever answered.
+    const out = { ok: nonce.ok || ag.ok || pol.ok };
     if (!out.ok) return out;
-    out.attestations = BigInt(nonce.raw).toString();
-    const a = strip(ag.raw);
-    out.principal = "0x" + a.slice(24, 64);
-    out.registered = BigInt("0x" + a.slice(128, 192)) === 1n;
-    const p = strip(pol.raw);
-    out.maxSpend = BigInt("0x" + p.slice(0, 64)).toString();
-    out.actionId = "0x" + p.slice(64, 128);
-    out.active = BigInt("0x" + p.slice(128, 192)) === 1n;
+    const asAddress = w => "0x" + w.slice(24);
+    const asBool = w => BigInt("0x" + w) === 1n;
+
+    if (nonce.ok) out.attestations = BigInt(nonce.raw).toString();
+    if (ag.ok) {
+    // agents(address) -> (principal, label, registered); word 1 is the string offset
+      out.principal  = asAddress(word(ag.raw, 0));
+      out.registered = asBool(word(ag.raw, 2));
+    }
+    if (pol.ok) {
+    // policies(address) -> (maxSpend, allowedActionId, active)
+      out.maxSpend = BigInt("0x" + word(pol.raw, 0)).toString();
+      out.actionId = "0x" + word(pol.raw, 1);
+      out.active   = asBool(word(pol.raw, 2));
+    }
     return out;
   },
 };
